@@ -1,0 +1,17 @@
+# dados e memória — NUNCA versionar
+*.db
+*.db-journal
+aethel_mem/
+identidade.json
+identidades.json
+avatares.json
+.env
+# versões locais com data (backend sem git)
+[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-*
+.versoes/
+# arte do usuário
+static/avatar/*.png
+static/avatar/*.jpg
+# python
+__pycache__/
+*.pyc

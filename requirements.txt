@@ -1,0 +1,7 @@
+# núcleo não exige nada além da biblioteca padrão
+# para conversa com modelo externo:
+groq
+# para voz neural (opcional):
+edge-tts
+# para memória em grafo temporal real (opcional):
+# graphiti-core
