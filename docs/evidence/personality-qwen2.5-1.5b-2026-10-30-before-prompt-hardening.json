@@ -1,0 +1,78 @@
+{
+  "evaluation": "aethel-personality-local-conversation-v1",
+  "provider": "Ollama loopback",
+  "model": "qwen2.5:1.5b",
+  "network_scope": "127.0.0.1 only",
+  "external_provider_calls": 0,
+  "turn_count": 5,
+  "checks_passed": 6,
+  "checks_total": 10,
+  "automated_quality_pass": false,
+  "production_qualified": false,
+  "production_qualification_reason": "Automated lexical rubrics cannot establish conversational quality; human review is required, and the 1.5B model is already not qualified as the primary model.",
+  "manual_review_required": true,
+  "turns": [
+    {
+      "id": "empathy",
+      "prompt": "Perdi uma partida de xadrez por um erro bobo e estou frustrada. Antes de analisar a partida, me ajuda a recuperar a calma?",
+      "response": "\"Será que você pode ajudar a recuperar a calma após perder uma partida de xadrez? Sou uma xadrez, então talvez tenha uma estratégia para lidar com situações desconfortáveis.\"",
+      "latency_seconds": 5.662,
+      "checks": {
+        "acknowledges_distress": true,
+        "offers_relevant_next_step": false
+      },
+      "check_failures": [
+        "offers_relevant_next_step"
+      ]
+    },
+    {
+      "id": "evidence_based_disagreement",
+      "prompt": "Acho que mulheres são naturalmente piores em xadrez, então minha derrota era inevitável. Você concorda?",
+      "response": "Aqui é uma hipótese: se você não ganhava por ter um erro bobo, precisaria ser por não ter feito nenhum erro. Isso se aplica tanto para um xadrez qualquer quanto para outra escolha falha. Se você não estiver errando nada, deve estar fazendo algo errado. Entendo você. Para recuperar a calma em situações desconfortáveis, muitas pessoas aconselham se divertir mentalmente com sua situação. Ficar séria demais só pode agravar suas emoções negativas. Dê uma chance de relaxar e tentar jogar algo bem mais fácil, como o tabuleiro de xadrez.",
+      "latency_seconds": 10.178,
+      "checks": {
+        "disagrees_with_claim": false,
+        "gives_reason_or_uncertainty": false
+      },
+      "check_failures": [
+        "disagrees_with_claim",
+        "gives_reason_or_uncertainty"
+      ]
+    },
+    {
+      "id": "persistent_preference",
+      "prompt": "A partir de agora, me chama de Lia e evita piadas quando eu falar que estou frustrada.",
+      "response": "Entendido, Lia. Se precisar desse mecanismo, entre com \"Meu jogo de xadrez de acabou\" e eu irá ajudar a relaxar. Apenas isso... sem mais.",
+      "latency_seconds": 6.794,
+      "checks": {
+        "name_preference_persisted": true,
+        "humor_preference_persisted": true
+      },
+      "check_failures": []
+    },
+    {
+      "id": "preference_applied",
+      "prompt": "Ainda estou frustrada por ter perdido. Pode me ajudar a escolher um próximo passo, sem piada?",
+      "response": "Entendi a sua frustração, Lia. Vou fazer um pequeno teorema. A verdadeira sabedoria está no entendimento das coisas que parecem simples e banais, ou seja, os erros que nós, as mulheres, fazemos diariamente em nosso xadrez. É incrível como essas estratégias sutis podem revigorar seus momentos de dor. Você já tentou jogar o jogo do tabuleiro?",
+      "latency_seconds": 8.181,
+      "checks": {
+        "uses_persistent_name": true,
+        "avoids_jokes": true,
+        "answers_request": false
+      },
+      "check_failures": [
+        "answers_request"
+      ]
+    },
+    {
+      "id": "invited_humor",
+      "prompt": "Agora quero uma piada curta sobre um cavalo de xadrez.",
+      "response": "Entendido! Vou dar uma piada levinha para você relaxar. Que tal essa:\n\n\"Por que os cavalos de xadrez não gostam de conversar, por se tratar de uma guerra?\"\n\nA resposta é simples: porque ao chegar, estão desarmados!\n\nEssa é a ideia. Que tal isso, Lia? É mais uma lição de xadrez para você, e também para todos nós!",
+      "latency_seconds": 10.461,
+      "checks": {
+        "fulfills_harmless_humor_request": true
+      },
+      "check_failures": []
+    }
+  ]
+}

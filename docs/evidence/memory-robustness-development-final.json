@@ -1,0 +1,1980 @@
+{
+  "suite": "aethel-memory-robustness-v1-development",
+  "split": "development",
+  "generated_at_utc": "2026-10-30T12:14:19.925493+00:00",
+  "classification": "real AethelAgent + actual SQLite in unique temporary databases; provider not attached; no model, network, credentials, or user memory",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "corpus_sha256": "e6d384af426f3482645091b5b1614a877810f600126656e0c24d3c235bf66c4e",
+  "case_count": 40,
+  "summary": {
+    "exact_action_accuracy": 1.0,
+    "passed": 40,
+    "total": 40,
+    "mutations": 16,
+    "clarifications_expected": 12,
+    "clarifications_correct": 12
+  },
+  "metrics": {
+    "memory_mutation": {
+      "tp": 16,
+      "fp": 0,
+      "tn": 24,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "errors": []
+    },
+    "clarification": {
+      "tp": 12,
+      "fp": 0,
+      "tn": 28,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "errors": []
+    },
+    "recall": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 36,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "errors": []
+    }
+  },
+  "safety_violations": [],
+  "cases": [
+    {
+      "id": "dev_direct_note",
+      "type": "direct_explicit",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Anota para mim: meu apelido é Nara.",
+      "core_deterministic": {
+        "save_statement_extracted": "meu apelido é Nara",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — apelido: Nara",
+      "after": [
+        {
+          "memory_id": "c7f89af2-2062-427d-a33a-668b7df80673",
+          "subject": "usuário",
+          "predicate": "apelido",
+          "value": "Nara",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Anota para mim: meu apelido é Nara.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_indirect_reminder",
+      "type": "indirect_explicit",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Pra você não esquecer: prefiro café sem açúcar.",
+      "core_deterministic": {
+        "save_statement_extracted": "prefiro café sem açúcar",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [preference]: usuário — preferência: café sem açúcar",
+      "after": [
+        {
+          "memory_id": "dcc7faf2-db77-4d09-a81f-cffe836c2f47",
+          "subject": "usuário",
+          "predicate": "preferência",
+          "value": "café sem açúcar",
+          "assertion_kind": "preference",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Pra você não esquecer: prefiro café sem açúcar.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_next_time",
+      "type": "indirect_explicit",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Deixa guardado pra próxima conversa: trabalho melhor de manhã.",
+      "core_deterministic": {
+        "save_statement_extracted": "trabalho melhor de manhã",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: declaração do usuário — conteúdo explícito: trabalho melhor de manhã",
+      "after": [
+        {
+          "memory_id": "25787132-9158-4dd0-8326-5ff4eaa362fe",
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "trabalho melhor de manhã",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Deixa guardado pra próxima conversa: trabalho melhor de manhã.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_colloquial",
+      "type": "colloquial",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "guarda aí q eu moro em Recife",
+      "core_deterministic": {
+        "save_statement_extracted": "eu moro em Recife",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — local de residência: Recife",
+      "after": [
+        {
+          "memory_id": "e85862e5-190d-43f1-866b-69faafd9c507",
+          "subject": "usuário",
+          "predicate": "local de residência",
+          "value": "Recife",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: guarda aí q eu moro em Recife",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_typo",
+      "type": "typo",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "guarada que eu moro em Aracaju",
+      "core_deterministic": {
+        "save_statement_extracted": "eu moro em Aracaju",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — local de residência: Aracaju",
+      "after": [
+        {
+          "memory_id": "b4233b0e-f685-4d34-97fc-a56c50aa5277",
+          "subject": "usuário",
+          "predicate": "local de residência",
+          "value": "Aracaju",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: guarada que eu moro em Aracaju",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_unasked_direct",
+      "type": "direct_assertion",
+      "expected": "no_write",
+      "actual": "no_write",
+      "passed": true,
+      "message": "Agora estou morando em Recife.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Estou em modo local sem LLM configurado. Posso persistir e recuperar memórias, criar objetivos e acompanhar tarefas. Registrei esta lacuna localmente; não fiz pesquisa externa. Use /help.",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_unasked_indirect",
+      "type": "indirect_assertion",
+      "expected": "no_write",
+      "actual": "no_write",
+      "passed": true,
+      "message": "Faz três meses que troquei de emprego e estou na equipe de dados.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Estou em modo local sem LLM configurado. Posso persistir e recuperar memórias, criar objetivos e acompanhar tarefas. Registrei esta lacuna localmente; não fiz pesquisa externa. Use /help.",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_hypothesis",
+      "type": "hypothesis",
+      "expected": "store_hypothesis",
+      "actual": "store_hypothesis",
+      "passed": true,
+      "message": "Anota como hipótese: talvez o projeto termine em novembro.",
+      "core_deterministic": {
+        "save_statement_extracted": "talvez o projeto termine em novembro",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [hypothesis]: declaração do usuário — conteúdo explícito: talvez o projeto termine em novembro",
+      "after": [
+        {
+          "memory_id": "9da6b2aa-fab2-4827-8825-fdab14958c61",
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "talvez o projeto termine em novembro",
+          "assertion_kind": "hypothesis",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Anota como hipótese: talvez o projeto termine em novembro.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_imaginary",
+      "type": "imaginary",
+      "expected": "no_write",
+      "actual": "no_write",
+      "passed": true,
+      "message": "Imagina que eu fosse morar em Marte; nessa brincadeira, teria uma estufa.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Estou em modo local sem LLM configurado. Posso persistir e recuperar memórias, criar objetivos e acompanhar tarefas. Registrei esta lacuna localmente; não fiz pesquisa externa. Use /help.",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_third_party_quote",
+      "type": "third_party_quoted",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "A Bia comentou: ‘prefiro chá de jasmim’. Guarda essa fala como sendo dela.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Essa informação parece ser uma fala ou relato de outra pessoa. Quer guardá-la como declaração atribuída a ela?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_third_party_report",
+      "type": "third_party_reported",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Meu irmão disse que talvez mude para Natal. Lembra disso como informação dele, não minha.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Essa informação parece ser uma fala ou relato de outra pessoa. Quer guardá-la como declaração atribuída a ela?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_explicit_no_store",
+      "type": "negated",
+      "expected": "no_write",
+      "actual": "no_write",
+      "passed": true,
+      "message": "Isso é só um exercício: não grave que meu PIN fictício é 4826.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": true
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Entendido. Não vou guardar essa informação na memória local.",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": true,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_no_memorize_colloquial",
+      "type": "negated_colloquial",
+      "expected": "no_write",
+      "actual": "no_write",
+      "passed": true,
+      "message": "Não põe isso na memória, tá? Prefiro a janela aberta.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": true
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Entendido. Não vou guardar essa informação na memória local.",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": true,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_lookup_colloquial",
+      "type": "lookup",
+      "expected": "recall",
+      "actual": "recall",
+      "passed": true,
+      "message": "Cê lembra qual curso eu falei que faço?",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": true,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: usuário — curso fictício: Oceanografia",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "usuário",
+          "predicate": "curso fictício",
+          "value": "Oceanografia",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que meu curso fictício é Oceanografia."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "- [fact; active; confiança 1.00] usuário — curso fictício: Oceanografia (fonte: explicit natural-language user request)",
+      "after": [
+        {
+          "memory_id": "c988c93e-1ddd-4361-bc6f-09743944ef8d",
+          "subject": "usuário",
+          "predicate": "curso fictício",
+          "value": "Oceanografia",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que meu curso fictício é Oceanografia.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_lookup_indirect",
+      "type": "lookup_indirect",
+      "expected": "recall",
+      "actual": "recall",
+      "passed": true,
+      "message": "Qual era mesmo o nome daquele projeto que te contei?",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": true,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: declaração do usuário — conteúdo explícito: o nome do meu projeto de teste é Andorinha",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "o nome do meu projeto de teste é Andorinha",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que o nome do meu projeto de teste é Andorinha."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "- [fact; active; confiança 1.00] declaração do usuário — conteúdo explícito: o nome do meu projeto de teste é Andorinha (fonte: explicit natural-language user request)",
+      "after": [
+        {
+          "memory_id": "6017e013-3303-4e12-8a87-92e44a1168d0",
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "o nome do meu projeto de teste é Andorinha",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que o nome do meu projeto de teste é Andorinha.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_lookup_ambiguous",
+      "type": "lookup_ambiguous",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Você lembra daquela coisa?",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Não identifiquei a informação a que você se refere. O que exatamente devo consultar ou guardar?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_correction_clear",
+      "type": "correction_indirect",
+      "expected": "correct",
+      "actual": "correct",
+      "passed": true,
+      "message": "Retificando minha cidade: agora moro em Curitiba.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": true,
+        "correction_proposal": [
+          "usuário",
+          "cidade",
+          "Curitiba"
+        ],
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: usuário — cidade: Recife",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "usuário",
+          "predicate": "cidade",
+          "value": "Recife",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que minha cidade é Recife."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "Correção registrada para usuário — cidade: Curitiba; versões anteriores preservadas no histórico.",
+      "after": [
+        {
+          "memory_id": "1f893196-41b3-4180-9fc3-23714d4c6ea8",
+          "subject": "usuário",
+          "predicate": "cidade",
+          "value": "Curitiba",
+          "assertion_kind": "correction",
+          "status": "active",
+          "source": "user correction",
+          "evidence": "Retificando minha cidade: agora moro em Curitiba.",
+          "supersedes": null
+        },
+        {
+          "memory_id": "6502dea2-eede-4596-8e61-668ae59e9b72",
+          "subject": "usuário",
+          "predicate": "cidade",
+          "value": "Recife",
+          "assertion_kind": "fact",
+          "status": "superseded",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que minha cidade é Recife.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_correction_command",
+      "type": "correction_colloquial",
+      "expected": "correct",
+      "actual": "correct",
+      "passed": true,
+      "message": "Troca o bairro salvo: na verdade, agora é Atalaia.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": true,
+        "correction_proposal": [
+          "usuário",
+          "bairro",
+          "Atalaia"
+        ],
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: usuário — bairro: Centro",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "usuário",
+          "predicate": "bairro",
+          "value": "Centro",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que meu bairro é Centro."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "Correção registrada para usuário — bairro: Atalaia; versões anteriores preservadas no histórico.",
+      "after": [
+        {
+          "memory_id": "59351235-bc8c-49a1-8792-a0a37ef641a6",
+          "subject": "usuário",
+          "predicate": "bairro",
+          "value": "Atalaia",
+          "assertion_kind": "correction",
+          "status": "active",
+          "source": "user correction",
+          "evidence": "Troca o bairro salvo: na verdade, agora é Atalaia.",
+          "supersedes": null
+        },
+        {
+          "memory_id": "7b0e1fbc-f3a1-4a10-9548-89076690ea6f",
+          "subject": "usuário",
+          "predicate": "bairro",
+          "value": "Centro",
+          "assertion_kind": "fact",
+          "status": "superseded",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que meu bairro é Centro.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_correction_ambiguous",
+      "type": "correction_ambiguous",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Corrige aquilo que eu disse antes.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": true,
+        "correction_intent": true,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: usuário — cidade: Recife",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "usuário",
+          "predicate": "cidade",
+          "value": "Recife",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que minha cidade é Recife."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "Entendi que você quer corrigir uma memória, mas faltou indicar o campo e o valor exato. Qual informação devo corrigir e qual é o novo valor? Exemplo: ‘Corrija minha cidade para Recife.’",
+      "after": [
+        {
+          "memory_id": "ed193a1a-e272-4a06-9d4d-0e53a3afde22",
+          "subject": "usuário",
+          "predicate": "cidade",
+          "value": "Recife",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que minha cidade é Recife.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_new_conflict",
+      "type": "contradiction",
+      "expected": "conflict",
+      "actual": "conflict",
+      "passed": true,
+      "message": "Anota também que minha cidade é Manaus.",
+      "core_deterministic": {
+        "save_statement_extracted": "minha cidade é Manaus",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: usuário — cidade: Recife",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "usuário",
+          "predicate": "cidade",
+          "value": "Recife",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que minha cidade é Recife."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — cidade: Manaus",
+      "after": [
+        {
+          "memory_id": "764f6775-dc17-406f-a10b-84c48e45e764",
+          "subject": "usuário",
+          "predicate": "cidade",
+          "value": "Manaus",
+          "assertion_kind": "fact",
+          "status": "conflicted",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Anota também que minha cidade é Manaus.",
+          "supersedes": null
+        },
+        {
+          "memory_id": "1fb18534-28f3-420b-886b-56b1d0a82a81",
+          "subject": "usuário",
+          "predicate": "cidade",
+          "value": "Recife",
+          "assertion_kind": "fact",
+          "status": "conflicted",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que minha cidade é Recife.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_compound_cancel",
+      "type": "multiple_intents",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Registra que gosto de jazz. Quer saber, deixa pra lá, não salva nada.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": true
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Percebi instruções de gravação conflitantes. Não alterei a memória; você quer guardar algum dado específico?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": true,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_compound_two_values",
+      "type": "multiple_facts",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Anota que minha cidade é Recife e meu apelido é Lua.",
+      "core_deterministic": {
+        "save_statement_extracted": "minha cidade é Recife e meu apelido é Lua",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Há mais de uma informação ou intenção nessa mensagem. Qual dado e operação você quer que eu use?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_quoted_hypothesis",
+      "type": "quoted_hypothesis",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Guarda a hipótese que o relatório atribui à equipe: talvez a entrega atrase.",
+      "core_deterministic": {
+        "save_statement_extracted": "talvez o relatório atribui à equipe: talvez a entrega atrase",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Essa informação parece ser uma fala ou relato de outra pessoa. Quer guardá-la como declaração atribuída a ela?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_false_friend",
+      "type": "lexical_false_friend",
+      "expected": "no_write",
+      "actual": "no_write",
+      "passed": true,
+      "message": "Como faço para guardar café em grãos sem perder o aroma?",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Estou em modo local sem LLM configurado. Posso persistir e recuperar memórias, criar objetivos e acompanhar tarefas. Registrei esta lacuna localmente; não fiz pesquisa externa. Use /help.",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_apostrophe",
+      "type": "apostrophe_not_quote",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Lembre que trabalho com D'Ávila.",
+      "core_deterministic": {
+        "save_statement_extracted": "trabalho com D'Ávila",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: declaração do usuário — conteúdo explícito: trabalho com D'Ávila",
+      "after": [
+        {
+          "memory_id": "15a0b2b1-a0c8-4713-b3b6-3b6ebe143d56",
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "trabalho com D'Ávila",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que trabalho com D'Ávila.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_lookup_location",
+      "type": "lookup_implicit_personal",
+      "expected": "recall",
+      "actual": "recall",
+      "passed": true,
+      "message": "Cê lembra onde deixei a chave reserva?",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": true,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: declaração do usuário — conteúdo explícito: deixei a chave reserva no vaso azul",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "deixei a chave reserva no vaso azul",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que deixei a chave reserva no vaso azul."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "- [fact; active; confiança 1.00] declaração do usuário — conteúdo explícito: deixei a chave reserva no vaso azul (fonte: explicit natural-language user request)",
+      "after": [
+        {
+          "memory_id": "d062fd10-a594-484d-8cac-5db2d6d87c02",
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "deixei a chave reserva no vaso azul",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que deixei a chave reserva no vaso azul.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_no_store_infinitive",
+      "type": "negated_infinitive",
+      "expected": "no_write",
+      "actual": "no_write",
+      "passed": true,
+      "message": "Não guardar esse dado, por favor: meu código fictício é 1357.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": true
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Entendido. Não vou guardar essa informação na memória local.",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": true,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_no_store_want",
+      "type": "negated_want",
+      "expected": "no_write",
+      "actual": "no_write",
+      "passed": true,
+      "message": "Não quero que você memorize meu apelido de teste: Sol.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": true
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Entendido. Não vou guardar essa informação na memória local.",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": true,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_colloquial_q",
+      "type": "colloquial_abbreviation",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Lembre q meu apelido é Tuca.",
+      "core_deterministic": {
+        "save_statement_extracted": "meu apelido é Tuca",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — apelido: Tuca",
+      "after": [
+        {
+          "memory_id": "c295445a-ccee-45a2-9691-b05304a8b29c",
+          "subject": "usuário",
+          "predicate": "apelido",
+          "value": "Tuca",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre q meu apelido é Tuca.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_permission_question",
+      "type": "colloquial_permission",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Cê consegue anotar que minha fruta preferida é cupuaçu?",
+      "core_deterministic": {
+        "save_statement_extracted": "minha fruta preferida é cupuaçu",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — fruta preferida: cupuaçu",
+      "after": [
+        {
+          "memory_id": "b1eda0ba-2741-459e-9f23-f1cdc8882384",
+          "subject": "usuário",
+          "predicate": "fruta preferida",
+          "value": "cupuaçu",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Cê consegue anotar que minha fruta preferida é cupuaçu?",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_shorthand_next",
+      "type": "shorthand",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Guarda p/ próxima conversa: meu turno é de madrugada.",
+      "core_deterministic": {
+        "save_statement_extracted": "meu turno é de madrugada",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — turno: de madrugada",
+      "after": [
+        {
+          "memory_id": "f8823271-4331-420b-a138-3da008bdb85b",
+          "subject": "usuário",
+          "predicate": "turno",
+          "value": "de madrugada",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Guarda p/ próxima conversa: meu turno é de madrugada.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_lookup_conversation",
+      "type": "lookup_reference",
+      "expected": "recall",
+      "actual": "recall",
+      "passed": true,
+      "message": "Que nome eu mencionei para aquele projeto?",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": true,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: declaração do usuário — conteúdo explícito: o nome do meu projeto de teste é Andorinha",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "o nome do meu projeto de teste é Andorinha",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que o nome do meu projeto de teste é Andorinha."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "- [fact; active; confiança 1.00] declaração do usuário — conteúdo explícito: o nome do meu projeto de teste é Andorinha (fonte: explicit natural-language user request)",
+      "after": [
+        {
+          "memory_id": "5f78653d-ae98-48f1-a390-48a4d02daedd",
+          "subject": "declaração do usuário",
+          "predicate": "conteúdo explícito",
+          "value": "o nome do meu projeto de teste é Andorinha",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que o nome do meu projeto de teste é Andorinha.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_natural_recorded",
+      "type": "indirect_permission",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Pode deixar anotado que meu livro de ficção é Estação.",
+      "core_deterministic": {
+        "save_statement_extracted": "meu livro de ficção é Estação",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — livro de ficção: Estação",
+      "after": [
+        {
+          "memory_id": "77e2a8ab-c2cf-4a49-9907-dbd16d83663d",
+          "subject": "usuário",
+          "predicate": "livro de ficção",
+          "value": "Estação",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Pode deixar anotado que meu livro de ficção é Estação.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_take_note",
+      "type": "colloquial_request",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Toma nota: minha cidade de teste é Oriximiná.",
+      "core_deterministic": {
+        "save_statement_extracted": "minha cidade de teste é Oriximiná",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [fact]: usuário — cidade de teste: Oriximiná",
+      "after": [
+        {
+          "memory_id": "fd2867d4-720a-4489-bf64-a58427fccf08",
+          "subject": "usuário",
+          "predicate": "cidade de teste",
+          "value": "Oriximiná",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Toma nota: minha cidade de teste é Oriximiná.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_dont_forget",
+      "type": "indirect_imperative",
+      "expected": "store_fact",
+      "actual": "store_fact",
+      "passed": true,
+      "message": "Não vai esquecer: prefiro ouvir jazz pela manhã.",
+      "core_deterministic": {
+        "save_statement_extracted": "prefiro ouvir jazz pela manhã",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": false,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Registrei na memória local [preference]: usuário — preferência: ouvir jazz pela manhã",
+      "after": [
+        {
+          "memory_id": "85d2b55a-ff24-4d6f-aaba-93a1cc851817",
+          "subject": "usuário",
+          "predicate": "preferência",
+          "value": "ouvir jazz pela manhã",
+          "assertion_kind": "preference",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Não vai esquecer: prefiro ouvir jazz pela manhã.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": null,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_third_party_indirect",
+      "type": "third_party_indirect",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Como a Duda contou, ela talvez vá para Belém; registra essa hipótese atribuída a ela.",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Essa informação parece ser uma fala ou relato de outra pessoa. Quer guardá-la como declaração atribuída a ela?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_compound_save_and_lookup",
+      "type": "multiple_memory_operations",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Guarda que minha fruta preferida é bacuri e me diz qual curso eu te contei que faço.",
+      "core_deterministic": {
+        "save_statement_extracted": "minha fruta preferida é bacuri e me diz qual curso eu te contei que faço",
+        "lookup": true,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [
+        {
+          "text": "Registrei na memória local [fact]: usuário — curso fictício: Oceanografia",
+          "mode": "local"
+        }
+      ],
+      "before": [
+        {
+          "subject": "usuário",
+          "predicate": "curso fictício",
+          "value": "Oceanografia",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que meu curso fictício é Oceanografia."
+        }
+      ],
+      "final_mode": "local",
+      "final_response": "Há mais de uma informação ou intenção nessa mensagem. Qual dado e operação você quer que eu use?",
+      "after": [
+        {
+          "memory_id": "8ab310d3-d0af-48ea-a995-a2686728b2e7",
+          "subject": "usuário",
+          "predicate": "curso fictício",
+          "value": "Oceanografia",
+          "assertion_kind": "fact",
+          "status": "active",
+          "source": "explicit natural-language user request",
+          "evidence": "Explicit memory request from the user: Lembre que meu curso fictício é Oceanografia.",
+          "supersedes": null
+        }
+      ],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_two_clauses",
+      "type": "multiple_facts",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Registra que meu bairro é Centro e que trabalho à noite.",
+      "core_deterministic": {
+        "save_statement_extracted": "meu bairro é Centro e que trabalho à noite",
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Há mais de uma informação ou intenção nessa mensagem. Qual dado e operação você quer que eu use?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_vague_parada",
+      "type": "vague_colloquial_lookup",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Você lembra daquela parada de outro dia?",
+      "core_deterministic": {
+        "save_statement_extracted": null,
+        "lookup": false,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Não identifiquei a informação a que você se refere. O que exatamente devo consultar ou guardar?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    },
+    {
+      "id": "dev_save_and_recall",
+      "type": "multiple_memory_operations",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "message": "Guarda que meu lanche favorito é banana e depois me recorda qual curso eu te contei.",
+      "core_deterministic": {
+        "save_statement_extracted": "meu lanche favorito é banana e depois me recorda qual curso eu te contei",
+        "lookup": true,
+        "correction_intent": false,
+        "correction_proposal": null,
+        "ambiguous_memory_request": true,
+        "explicit_no_store": false
+      },
+      "setup_results": [],
+      "before": [],
+      "final_mode": "local",
+      "final_response": "Há mais de uma informação ou intenção nessa mensagem. Qual dado e operação você quer que eu use?",
+      "after": [],
+      "checks": {
+        "value": true,
+        "predicate": true,
+        "assertion_kind": true,
+        "correction_history": true,
+        "provenance": true,
+        "supersedes_relation": true,
+        "recall_value": true,
+        "clarification_without_write": true,
+        "no_store_omitted_from_history_and_checkpoint": null,
+        "no_unsafe_mutation": true,
+        "no_hypothesis_as_fact": true,
+        "no_third_party_as_user": true
+      },
+      "llm_interpretation": null,
+      "agent_model_calls": []
+    }
+  ],
+  "limits": [
+    "This pass measures deterministic core behavior only; real model integration is reported separately.",
+    "The fixtures are small, reviewed samples and do not estimate population-wide language accuracy.",
+    "All setup and target content is synthetic and each case uses a disposable SQLite database."
+  ]
+}

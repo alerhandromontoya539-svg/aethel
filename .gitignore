@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.log
+.env
+.env.*
+models/
+voices/
+audio/
+data/
+dist/
+build/
+*.egg-info/

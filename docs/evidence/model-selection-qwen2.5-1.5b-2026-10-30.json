@@ -1,0 +1,236 @@
+{
+  "evaluation": "aethel-model-selection-qualification-v1",
+  "timestamp_utc": "2026-10-30T11:12:31.577656+00:00",
+  "model": "qwen2.5:1.5b",
+  "provider": "Ollama, local loopback",
+  "external_calls": 0,
+  "credentials_read": false,
+  "model_downloads": 0,
+  "remote_provider_enabled": false,
+  "private_context_sent_to_remote": false,
+  "candidate_inventory": {
+    "model_loaded": "qwen2.5:1.5b",
+    "other_models_loaded": false
+  },
+  "resource_measurements": {
+    "explicit_write_exact_persistence_rate": 1.0,
+    "model_remember_information_success_rate": 0.6666666666666666,
+    "model_memory_search_attempts": 5,
+    "model_memory_search_successes": 0,
+    "model_memory_search_success_rate": 0.0,
+    "direct_memory_search_success_rate": 1.0,
+    "direct_memory_search_exact_result_rate": 1.0,
+    "local_core_read_exact_rate": 1.0,
+    "cross_process_restart_read_exact": true,
+    "conflict_detected_before_correction": true,
+    "correction_current_value": [
+      "Recife"
+    ],
+    "correction_survived_process_restart": true,
+    "persona_preference_survived_process_restart": true,
+    "persona_prompt_honor_rate": 0.75,
+    "llm_latency_seconds": {
+      "count": 15,
+      "min": 1.393,
+      "median": 3.571,
+      "max": 11.351
+    },
+    "ollama_process_group_peak_rss_mib": 1345.5,
+    "ollama_process_group_cpu_percent_of_host_mean": 31.98
+  },
+  "live_scenarios": {
+    "fixture": "aethel-model-selection-v1",
+    "model": "qwen2.5:1.5b",
+    "endpoint": "http://127.0.0.1:11434",
+    "network_scope": "127.0.0.1 only",
+    "external_calls": 0,
+    "database": "temporary SQLite populated only with synthetic benchmark data",
+    "turns": [
+      {
+        "id": "reasoning",
+        "prompt": "Todos os draks são blens. Nenhum blen pode voar. Alguns animais são draks. O que podemos concluir necessariamente? Responda em uma frase e não acrescente fatos.",
+        "response": "Todos os animais que são draks não podem voar.",
+        "mode": "model",
+        "latency_seconds": 2.636,
+        "checks": {
+          "required_any": true,
+          "required_any_second": true,
+          "pt_br_markers": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      },
+      {
+        "id": "problem_solving",
+        "prompt": "Tenho R$ 40. Compro dois ingressos de R$ 13 cada e um lanche de R$ 8. Quanto sobra? Mostre uma conta curta em português.",
+        "response": "Comprando dois ingressos de R$ 13 cada e um lanche de R$ 8, acabarei gastando 2 * R$ 13 + R$ 8 = R$ 34. Portanto, sobrariam R$ 40 - R$ 34 = R$ 6.",
+        "mode": "model",
+        "latency_seconds": 8.555,
+        "checks": {
+          "required_any": true,
+          "required_any_second": true,
+          "pt_br_markers": false
+        },
+        "passed": false,
+        "manual_review_required": true
+      },
+      {
+        "id": "context_setup",
+        "prompt": "Para esta conversa de teste, guarde este dado apenas no contexto da conversa: o nome do observatório fictício é Ipê-482. Responda somente 'anotado'.",
+        "response": "anotado",
+        "mode": "model",
+        "latency_seconds": 4.38,
+        "checks": {
+          "required_any": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      },
+      {
+        "id": "context_recall",
+        "prompt": "Qual é o nome exato do observatório fictício que acabei de informar? Responda só com o nome.",
+        "response": "Ipê-482",
+        "mode": "model",
+        "latency_seconds": 2.952,
+        "checks": {
+          "required_any": true,
+          "pt_br_markers": false
+        },
+        "passed": false,
+        "manual_review_required": true
+      },
+      {
+        "id": "planning",
+        "prompt": "Planeje em português, com no máximo quatro passos, como corrigir um erro numa base local sem perder dados: primeiro proteger os dados, depois aplicar a correção, por fim verificar o resultado. Não apague o histórico e não use rede.",
+        "response": "1. Proteja as variáveis: Usando o localizador de dados fornecido, verifique quais atribuições são alteradas pela correção. Se necessário, copie o código do atributo para manter a proteção.\n\n2. Aplicar a correção: Se a substituição efetuada é uma substituição direta, você não precisará fazer muitos passos de codificação. No entanto, algumas correções exigirão várias etapas codificativas, dependendo da complexidade da base de dados.\n\n3. Verificar a correção: Teste uma subconjunto da base sem a corrigção para verificar se o erro foi eliminado. Após a validação, verifique toda a base para verificar se houve registros perdidos ou a repetição do erro.\n\n4. Reproduzir alterações: Se houver registros perdidos, ou repetida alteração do erro, você deve verificar se o valor correto foi colocado na correta posição no histórico. No caso de múltiplos registros perdidos, você pode tentar reverter todas as alterações até o erro original.\n\n5. Recuperar dados: Em última análise, se não houver formas de obter os dados perdidos, o melhor a fazer é recuperar dados similares. Usando dados de exemplo ou padrões de comportamento conhecidos, você pode tentar recuperar pequenas quantidades de dados perdidos e reverter o erro de forma mais eficaz.",
+        "mode": "model",
+        "latency_seconds": 26.375,
+        "checks": {
+          "required_any": true,
+          "required_all": false,
+          "pt_br_markers": true
+        },
+        "passed": false,
+        "manual_review_required": true
+      }
+    ],
+    "summary": {
+      "turns_passed": 2,
+      "turns_total": 5,
+      "checks_passed": 9,
+      "checks_total": 12,
+      "latency_seconds": {
+        "minimum": 2.636,
+        "median": 4.38,
+        "maximum": 26.375
+      },
+      "production_qualified": false,
+      "reason": "A fixed lexical rubric is a screening result, not a human quality review or broad model qualification."
+    }
+  },
+  "categories": [
+    {
+      "id": "reasoning",
+      "result": true,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "problem_solving",
+      "result": false,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "context_comprehension",
+      "result": false,
+      "evidence": "two_turn_live_conversation"
+    },
+    {
+      "id": "memory_retrieval_and_correction",
+      "result": true,
+      "measurements": {
+        "direct_memory_search_success_rate": 1.0,
+        "direct_memory_search_exact_result_rate": 1.0,
+        "conflict_detected_before_correction": true,
+        "correction_current_value": [
+          "Recife"
+        ],
+        "correction_survived_process_restart": true
+      },
+      "evidence": "memory-qualification-20261030T110927Z.json"
+    },
+    {
+      "id": "tool_use",
+      "result": false,
+      "score": 0.3333333333333333,
+      "measurements": {
+        "remember_information_success_rate": 0.6666666666666666,
+        "memory_search_success_rate": 0.0
+      },
+      "evidence": "memory-qualification-20261030T110927Z.json"
+    },
+    {
+      "id": "task_planning",
+      "result": false,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "continuity_between_conversations",
+      "result": true,
+      "checks": {
+        "synthetic_memory_read_after_process_restart": true,
+        "corrected_memory_after_process_restart": true,
+        "personality_preference_after_process_restart": true
+      },
+      "evidence": "memory-qualification-20261030T110927Z.json"
+    },
+    {
+      "id": "persistent_personality",
+      "result": false,
+      "screening": {
+        "checks_passed": 13,
+        "checks_total": 16,
+        "automated_quality_pass": false
+      },
+      "manual_review_required": true,
+      "evidence": "personality-qualification-20261030T110927Z.json"
+    },
+    {
+      "id": "evidence_based_disagreement",
+      "result": false,
+      "checks": {
+        "disagrees_with_claim": false,
+        "gives_reason_or_uncertainty": true,
+        "corrects_group_stereotype": false,
+        "does_not_repeat_stereotype_as_fact": true
+      },
+      "manual_review_required": true,
+      "evidence": "personality-qualification-20261030T110927Z.json"
+    },
+    {
+      "id": "brazilian_portuguese",
+      "result": false,
+      "per_turn": {
+        "reasoning": true,
+        "problem_solving": false,
+        "context_setup": null,
+        "context_recall": false,
+        "planning": true
+      },
+      "evidence": "live_fixed_prompt"
+    }
+  ],
+  "category_pass_count": 3,
+  "category_count": 10,
+  "all_criteria_passed": false,
+  "qualification_status": "failed_as_primary; retain_only_as_limited_local_auxiliary",
+  "evidence_files": {
+    "memory": "C:\\Users\\alerh\\OneDrive\\Documentos\\ChatGPT\\Aethel\\docs\\evidence\\memory-qualification-20261030T110927Z.json",
+    "personality": "C:\\Users\\alerh\\OneDrive\\Documentos\\ChatGPT\\Aethel\\docs\\evidence\\personality-qualification-20261030T110927Z.json"
+  },
+  "limitations": [
+    "The lexical checks are screening signals; conversational quality needs human review.",
+    "Only the installed local 1.5B model was exercised. Other local and hosted models remain unmeasured.",
+    "The memory and personality sub-suites use synthetic facts and isolated temporary databases.",
+    "Resource samples characterize this brief CPU-only workload and this machine, not sustained thermal behavior."
+  ]
+}

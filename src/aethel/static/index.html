@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#415a77">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Aethel</title>
+  <style>
+    :root { font: 16px/1.5 system-ui, sans-serif; color-scheme: light dark; }
+    body { max-width: 980px; margin: 0 auto; padding: 1.25rem; }
+    header, section { border: 1px solid #8885; border-radius: 12px; padding: 1rem; margin: 0 0 1rem; }
+    h1, h2 { margin-top: 0; }
+    input, textarea, button { font: inherit; padding: .6rem; max-width: 100%; }
+    input, textarea { width: min(100%, 42rem); }
+    button { cursor: pointer; }
+    .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    #conversation { min-height: 8rem; max-height: 24rem; overflow: auto; white-space: pre-wrap; }
+    .message { padding: .6rem; border-radius: 8px; background: #8882; margin: .4rem 0; }
+    .muted { opacity: .72; }
+    #token { width: min(100%, 28rem); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aethel</h1>
+    <p class="muted">Núcleo local, memória persistente e objetivos com execução limitada.</p>
+    <div class="row">
+      <label for="token">Token local da API</label>
+      <input id="token" type="password" autocomplete="off" placeholder="Cole o token criado pelo comando aethel token create">
+      <button id="connect">Conectar</button>
+      <span id="connection" role="status">Desconectada</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Estado</h2>
+    <div id="status" class="muted">Conecte para carregar o estado.</div>
+  </section>
+
+  <section>
+    <h2>Iniciativas computacionais</h2>
+    <p class="muted">Sugestões surgem de interesses persistentes, objetivos, memória, experiências, estado computacional, personalidade e valores da constituição. Evidência e hipótese são mostradas separadamente; aceitar cria apenas um plano interno.</p>
+    <form id="interest-form" class="row">
+      <input name="label" required maxlength="120" placeholder="Interesse computacional, por exemplo robótica segura">
+      <input name="rationale" maxlength="300" placeholder="Por que merece atenção?">
+      <button>Guardar interesse</button>
+    </form>
+    <button id="refresh-initiatives">Atualizar iniciativas</button>
+    <h3>Sugestões espontâneas</h3>
+    <div id="initiative-suggestions" class="muted">Nenhuma sugestão carregada.</div>
+    <h3>Projetos em andamento</h3>
+    <pre id="initiative-projects" class="muted"></pre>
+    <h3>Evidências de teste</h3>
+    <pre id="initiative-evidence" class="muted"></pre>
+    <h3>Interesses persistentes</h3>
+    <pre id="initiative-interests" class="muted"></pre>
+  </section>
+
+  <section>
+    <h2>Conversa</h2>
+    <div id="conversation" aria-live="polite"></div>
+    <div id="chat-status" class="muted" role="status"></div>
+    <form id="chat-form" class="row">
+      <input id="message" required maxlength="20000" placeholder="Escreva uma mensagem">
+      <button id="chat-send">Enviar</button>
+      <button id="chat-cancel" type="button" hidden>Cancelar resposta</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Identidade comportamental</h2>
+    <p class="muted">Traços, modos de conversa, limites e preferências persistem no núcleo local quando o provedor muda. Os estados são modos computacionais, não sentimentos humanos.</p>
+    <div id="personality-state" class="message">Conecte para carregar a identidade.</div>
+    <form id="personality-form" class="row">
+      <input name="preferred_name" maxlength="40" placeholder="Como Aethel deve chamar você">
+      <label>Humor <input name="humor_level" type="number" min="0" max="1" step="0.05"></label>
+      <label>Provocação amigável <input name="teasing_level" type="number" min="0" max="1" step="0.05"></label>
+      <label><input name="jokes_allowed" type="checkbox"> Permitir piadas</label>
+      <label><input name="jokes_off_when_distressed" type="checkbox"> Sem piadas em momentos de frustração</label>
+      <label><input name="use_casual_name" type="checkbox"> Usar “Andy” ocasionalmente</label>
+      <button>Salvar preferências</button>
+    </form>
+    <form id="joke-form" class="row">
+      <input name="text" maxlength="240" required placeholder="Piada interna para lembrar">
+      <button>Guardar piada interna</button>
+    </form>
+    <div id="personality-jokes" class="muted"></div>
+  </section>
+
+  <section>
+    <h2>Memória</h2>
+    <form id="memory-form" class="row">
+      <input name="subject" required placeholder="Sujeito">
+      <input name="predicate" required placeholder="Atributo">
+      <input name="value" required placeholder="Valor">
+      <select name="kind" aria-label="Tipo de memória">
+        <option value="fact">Fato</option><option value="hypothesis">Hipótese</option><option value="preference">Preferência</option>
+      </select>
+      <button>Guardar</button>
+    </form>
+    <form id="recall-form" class="row">
+      <input name="q" placeholder="Buscar memória">
+      <button>Buscar</button>
+    </form>
+    <pre id="memory-results" class="muted"></pre>
+  </section>
+
+  <section>
+    <h2>Objetivos</h2>
+    <form id="goal-form" class="row">
+      <input name="title" required placeholder="Novo objetivo">
+      <button>Criar plano interno</button>
+    </form>
+    <button id="refresh-goals">Atualizar</button>
+    <button id="run-one">Executar uma tarefa interna</button>
+    <pre id="goals" class="muted"></pre>
+  </section>
+
+  <section>
+    <h2>Perguntas em aberto</h2>
+    <p class="muted">Aethel registra lacunas de conhecimento localmente; pesquisa externa não é automática.</p>
+    <button id="refresh-curiosity">Atualizar perguntas</button>
+    <pre id="curiosity" class="muted"></pre>
+  </section>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const token = $('token');
+    token.value = sessionStorage.getItem('aethel-token') || '';
+    const api = async (path, options = {}) => {
+      const response = await fetch(path, {
+        ...options,
+        headers: { 'Authorization': `Bearer ${token.value}`, ...(options.body ? {'Content-Type':'application/json'} : {}), ...(options.headers || {}) }
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || data.error || `HTTP ${response.status}`);
+      return data;
+    };
+    let activeChatJobId = null;
+    const readJobEvents = async (jobId, onEvent) => {
+      const response = await fetch(`/api/chat/jobs/${encodeURIComponent(jobId)}/events`, {
+        headers: { 'Authorization': `Bearer ${token.value}` }
+      });
+      if (!response.ok) {
+        let detail = `HTTP ${response.status}`;
+        try { const body = await response.json(); detail = body.detail || body.error || detail; } catch (_) {}
+        throw new Error(detail);
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      while (true) {
+        const {value, done} = await reader.read();
+        buffer += decoder.decode(value || new Uint8Array(), {stream: !done});
+        let boundary;
+        while ((boundary = buffer.indexOf('\n\n')) >= 0) {
+          const frame = buffer.slice(0, boundary);
+          buffer = buffer.slice(boundary + 2);
+          const event = frame.split('\n').find(line => line.startsWith('event:'))?.slice(6).trim();
+          const data = frame.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\n');
+          if (event && data && event !== 'close') onEvent(event, JSON.parse(data));
+        }
+        if (done) break;
+      }
+    };
+    const showError = (error) => { $('connection').textContent = `Erro: ${error.message}`; };
+    const refresh = async () => {
+      const [status, goals, initiatives, personality] = await Promise.all([api('/api/status'), api('/api/goals'), api('/api/initiatives'), api('/api/personality')]);
+      $('connection').textContent = 'Conectada';
+      $('status').textContent = `${status.identity.name} v${status.identity.version} · provedor ${status.provider} · ${status.active_goals} objetivo(s) ativo(s)`;
+      $('goals').textContent = goals.goals.map(g => `[${g.status}] prioridade ${g.priority}: ${g.title} (${g.goal_id})`).join('\n') || 'Sem objetivos.';
+      renderInitiatives(initiatives);
+      renderPersonality(personality);
+    };
+    const refreshInitiatives = async () => renderInitiatives(await api('/api/initiatives'));
+    const renderInitiatives = (data) => {
+      const root = $('initiative-suggestions');
+      root.replaceChildren();
+      const suggestions = data.suggestions || [];
+      if (!suggestions.length) root.textContent = 'Sem sugestões pendentes. Aethel mantém os projetos e sinais persistidos para o próximo ciclo.';
+      for (const item of suggestions) {
+        const card = document.createElement('article');
+        card.className = 'message';
+        const heading = document.createElement('strong');
+        heading.textContent = `${item.title} · prioridade ${Number(item.priority).toFixed(2)}`;
+        const evidence = document.createElement('p');
+        evidence.textContent = `Base: ${item.evidence_state}. ${item.summary}`;
+        const hypothesis = document.createElement('p');
+        hypothesis.textContent = `Hipótese: ${item.hypothesis}`;
+        const presentation = document.createElement('p');
+        presentation.textContent = item.presentation;
+        card.append(heading, evidence, hypothesis, presentation);
+        if (item.reasons?.length) {
+          const reasons = document.createElement('p');
+          reasons.textContent = `Prioridade composta por: ${item.reasons.join('; ')}.`;
+          card.append(reasons);
+        }
+        if (item.requires_authorization?.length) {
+          const authorization = document.createElement('p');
+          authorization.textContent = `Autorização ainda necessária para: ${item.requires_authorization.join('; ')}.`;
+          card.append(authorization);
+        }
+        const actions = document.createElement('div');
+        actions.className = 'row';
+        const accept = document.createElement('button');
+        accept.textContent = 'Criar plano interno';
+        accept.onclick = async () => { try { await api('/api/initiatives/accept', {method:'POST', body:JSON.stringify({suggestion_id:item.suggestion_id})}); await refresh(); } catch(e) { showError(e); } };
+        const dismiss = document.createElement('button');
+        dismiss.textContent = 'Dispensar';
+        dismiss.onclick = async () => { try { await api('/api/initiatives/dismiss', {method:'POST', body:JSON.stringify({suggestion_id:item.suggestion_id})}); await refresh(); } catch(e) { showError(e); } };
+        actions.append(accept, dismiss);
+        card.append(actions);
+        root.append(card);
+      }
+      $('initiative-projects').textContent = (data.active_projects || []).map(p => `[${p.evidence_state}; prioridade ${p.priority}] ${p.title}\nHipótese: ${p.hypothesis}\nObjetivo interno: ${p.goal_id}`).join('\n\n') || 'Sem projetos ativos.';
+      $('initiative-evidence').textContent = (data.demonstrated_test_evidence || []).map(item => {
+        const result = item.summary || {};
+        return `[${item.status}] ${item.event_type} · ${item.occurred_at}\n${JSON.stringify(result)}`;
+      }).join('\n\n') || 'Nenhum teste de candidato foi validado em sandbox.';
+      $('initiative-interests').textContent = (data.interests || []).map(i => `[${i.classification}; peso ${i.weight}] ${i.label}`).join('\n') || 'Sem interesses registrados.';
+    };
+    const renderPersonality = (data) => {
+      const preferences = data.preferences || {};
+      const state = data.behavioral_state || {};
+      $('personality-state').textContent = `Estado computacional: ${state.state || 'playful'} · motivo: ${state.reason || 'startup_default'} · nome de tratamento: ${preferences.use_casual_name ? preferences.casual_name : preferences.preferred_name} · identidade v${data.profile_version} · independente do provedor`;
+      const form = $('personality-form');
+      form.elements.preferred_name.value = preferences.preferred_name || 'Andrew';
+      form.elements.humor_level.value = preferences.humor_level ?? 0.62;
+      form.elements.teasing_level.value = preferences.teasing_level ?? 0.48;
+      form.elements.jokes_allowed.checked = preferences.jokes_allowed !== false;
+      form.elements.jokes_off_when_distressed.checked = preferences.jokes_off_when_distressed !== false;
+      form.elements.use_casual_name.checked = preferences.use_casual_name === true;
+      const root = $('personality-jokes');
+      root.replaceChildren();
+      for (const joke of data.inside_jokes || []) {
+        const row = document.createElement('div');
+        row.className = 'row message';
+        const text = document.createElement('span');
+        text.textContent = joke.text;
+        const remove = document.createElement('button');
+        remove.textContent = 'Esquecer';
+        remove.onclick = async () => { try { await api('/api/personality/jokes/remove', {method:'POST', body:JSON.stringify({event_id:joke.event_id})}); await refresh(); } catch(e) { showError(e); } };
+        row.append(text, remove);
+        root.append(row);
+      }
+      if (!root.childElementCount) root.textContent = 'Nenhuma piada interna guardada.';
+    };
+    $('connect').onclick = async () => { sessionStorage.setItem('aethel-token', token.value); try { await refresh(); } catch (e) { showError(e); } };
+    $('chat-form').onsubmit = async (event) => {
+      event.preventDefault(); const message = $('message').value.trim(); if (!message || activeChatJobId) return; $('message').value = '';
+      $('conversation').insertAdjacentHTML('beforeend', `<div class="message"><b>Você:</b> ${escapeText(message)}</div>`);
+      const bubble = document.createElement('div'); bubble.className = 'message';
+      const heading = document.createElement('b'); heading.textContent = 'Aethel · local';
+      const output = document.createElement('span'); output.textContent = ' Aguardando…';
+      bubble.append(heading, output); $('conversation').append(bubble);
+      $('chat-send').disabled = true; $('chat-cancel').hidden = false; $('chat-status').textContent = 'Tarefa local em execução…';
+      try {
+        const job = await api('/api/chat/jobs', {method:'POST', body:JSON.stringify({message, thread_id:'web'})});
+        activeChatJobId = job.job_id;
+        $('chat-cancel').onclick = async () => {
+          if (!activeChatJobId) return;
+          $('chat-cancel').disabled = true;
+          try { await api(`/api/chat/jobs/${encodeURIComponent(activeChatJobId)}`, {method:'DELETE'}); }
+          catch (error) { showError(error); }
+        };
+        output.textContent = '';
+        await readJobEvents(job.job_id, (type, data) => {
+          if (type === 'token' && typeof data.text === 'string') output.textContent += data.text;
+          if (type === 'timed_out') $('chat-status').textContent = 'A tarefa excedeu o limite de tempo.';
+          if (type === 'cancelled') $('chat-status').textContent = 'Resposta cancelada.';
+          if (type === 'failed') $('chat-status').textContent = 'A tarefa falhou.';
+        });
+        const result = await api(`/api/chat/jobs/${encodeURIComponent(job.job_id)}`);
+        if (!output.textContent) output.textContent = result.text || `Tarefa ${result.status}.`;
+        if (result.status === 'succeeded') $('chat-status').textContent = '';
+        else if (result.status === 'timed_out') $('chat-status').textContent = 'A tarefa excedeu o limite de tempo.';
+        else if (result.status === 'cancelled') $('chat-status').textContent = 'Resposta cancelada.';
+        else $('chat-status').textContent = `Tarefa ${result.status}.`;
+      } catch (error) {
+        output.textContent = `Falha ao concluir: ${error.message}`;
+        $('chat-status').textContent = 'A tarefa não foi concluída.';
+      } finally {
+        activeChatJobId = null; $('chat-send').disabled = false; $('chat-cancel').hidden = true; $('chat-cancel').disabled = false;
+      }
+    };
+    $('memory-form').onsubmit = async (event) => { event.preventDefault(); const form = Object.fromEntries(new FormData(event.currentTarget)); try { await api('/api/memory', {method:'POST', body:JSON.stringify(form)}); $('memory-results').textContent = 'Memória registrada.'; event.currentTarget.reset(); } catch(e) { showError(e); } };
+    $('recall-form').onsubmit = async (event) => { event.preventDefault(); const q = new FormData(event.currentTarget).get('q'); try { const result = await api(`/api/memory?q=${encodeURIComponent(q)}`); $('memory-results').textContent = result.memories.map(m => `[${m.assertion_kind}; ${m.status}; ${m.confidence}] ${m.subject} — ${m.predicate}: ${m.value}`).join('\n') || 'Nada encontrado.'; } catch(e) { showError(e); } };
+    $('goal-form').onsubmit = async (event) => { event.preventDefault(); const title = new FormData(event.currentTarget).get('title'); try { await api('/api/goals', {method:'POST', body:JSON.stringify({title})}); event.currentTarget.reset(); await refresh(); } catch(e) { showError(e); } };
+    $('refresh-goals').onclick = () => refresh().catch(showError);
+    $('run-one').onclick = async () => { try { await api('/api/run', {method:'POST', body:JSON.stringify({limit:1})}); await refresh(); } catch(e) { showError(e); } };
+    $('refresh-curiosity').onclick = async () => { try { const result = await api('/api/curiosity'); $('curiosity').textContent = result.questions.map(q => `[${q.event_id}] ${q.question}`).join('\n') || 'Sem perguntas em aberto.'; } catch(e) { showError(e); } };
+    $('refresh-initiatives').onclick = () => refreshInitiatives().catch(showError);
+    $('interest-form').onsubmit = async (event) => { event.preventDefault(); const form = Object.fromEntries(new FormData(event.currentTarget)); try { await api('/api/initiatives/interest', {method:'POST', body:JSON.stringify(form)}); event.currentTarget.reset(); await refreshInitiatives(); } catch(e) { showError(e); } };
+    $('personality-form').onsubmit = async (event) => { event.preventDefault(); const form = event.currentTarget; const values = {preferred_name:form.elements.preferred_name.value, humor_level:Number(form.elements.humor_level.value), teasing_level:Number(form.elements.teasing_level.value), jokes_allowed:form.elements.jokes_allowed.checked, jokes_off_when_distressed:form.elements.jokes_off_when_distressed.checked, use_casual_name:form.elements.use_casual_name.checked}; try { for (const [key,value] of Object.entries(values)) await api('/api/personality/preferences', {method:'POST', body:JSON.stringify({key,value})}); await refresh(); } catch(e) { showError(e); } };
+    $('joke-form').onsubmit = async (event) => { event.preventDefault(); const text = new FormData(event.currentTarget).get('text'); try { await api('/api/personality/jokes', {method:'POST', body:JSON.stringify({text})}); event.currentTarget.reset(); await refresh(); } catch(e) { showError(e); } };
+    setInterval(() => { if (token.value && document.visibilityState === 'visible') refresh().catch(showError); }, 60000);
+    function escapeText(text) { const el = document.createElement('span'); el.textContent = text; return el.innerHTML; }
+  </script>
+</body>
+</html>

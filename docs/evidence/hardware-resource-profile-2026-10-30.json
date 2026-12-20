@@ -1,0 +1,327 @@
+{
+  "generated_at_utc": "2026-10-30T11:47:57.504942+00:00",
+  "classification": "local hardware observation; one real CPU inference against the preinstalled Ollama model; not a sustained-load benchmark",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 16,
+    "physical_ram_mib": 11626.3
+  },
+  "server_policy": {
+    "host": "127.0.0.1:11434",
+    "OLLAMA_NO_CLOUD": "1",
+    "environment": "minimal allowlist",
+    "server_started_by_script": true,
+    "server_return_code": 1,
+    "server_stopped_by_script": true
+  },
+  "installed_models_seen": [
+    "qwen2.5-coder:7b",
+    "qwen2.5:1.5b"
+  ],
+  "idle": {
+    "sample": {
+      "duration_seconds": 12.02,
+      "sample_count": 12,
+      "cpu_percent_total_mean": 4.53,
+      "cpu_percent_total_max": 16.6,
+      "ram_available_mib_min": 3456.9,
+      "ram_available_mib_mean": 3462.7,
+      "ram_used_percent_mean": 70.22,
+      "top_processes_at_end": [
+        {
+          "pid": 21028,
+          "name": "ChatGPT.exe",
+          "rss_mib": 688.8
+        },
+        {
+          "pid": 8996,
+          "name": "OneDrive.exe",
+          "rss_mib": 421.1
+        },
+        {
+          "pid": 8672,
+          "name": "MsMpEng.exe",
+          "rss_mib": 382.3
+        },
+        {
+          "pid": 10544,
+          "name": "msedgewebview2.exe",
+          "rss_mib": 339.5
+        },
+        {
+          "pid": 12292,
+          "name": "explorer.exe",
+          "rss_mib": 325.5
+        },
+        {
+          "pid": 15096,
+          "name": "msedgewebview2.exe",
+          "rss_mib": 322.0
+        },
+        {
+          "pid": 19556,
+          "name": "ChatGPT.exe",
+          "rss_mib": 315.8
+        },
+        {
+          "pid": 18296,
+          "name": "WhatsApp.Root.exe",
+          "rss_mib": 292.2
+        },
+        {
+          "pid": 3200,
+          "name": "MemCompression",
+          "rss_mib": 249.4
+        },
+        {
+          "pid": 15860,
+          "name": "ChatGPT.exe",
+          "rss_mib": 218.8
+        },
+        {
+          "pid": 10448,
+          "name": "ChatGPT.exe",
+          "rss_mib": 215.8
+        },
+        {
+          "pid": 23648,
+          "name": "codex.exe",
+          "rss_mib": 193.1
+        }
+      ]
+    },
+    "top_processes_before_sampling": [
+      {
+        "pid": 21028,
+        "name": "ChatGPT.exe",
+        "rss_mib": 673.3
+      },
+      {
+        "pid": 8996,
+        "name": "OneDrive.exe",
+        "rss_mib": 421.1
+      },
+      {
+        "pid": 8672,
+        "name": "MsMpEng.exe",
+        "rss_mib": 386.5
+      },
+      {
+        "pid": 10544,
+        "name": "msedgewebview2.exe",
+        "rss_mib": 339.5
+      },
+      {
+        "pid": 12292,
+        "name": "explorer.exe",
+        "rss_mib": 325.6
+      },
+      {
+        "pid": 15096,
+        "name": "msedgewebview2.exe",
+        "rss_mib": 322.0
+      },
+      {
+        "pid": 19556,
+        "name": "ChatGPT.exe",
+        "rss_mib": 314.4
+      },
+      {
+        "pid": 18296,
+        "name": "WhatsApp.Root.exe",
+        "rss_mib": 292.2
+      },
+      {
+        "pid": 3200,
+        "name": "MemCompression",
+        "rss_mib": 249.4
+      },
+      {
+        "pid": 15860,
+        "name": "ChatGPT.exe",
+        "rss_mib": 218.5
+      },
+      {
+        "pid": 10448,
+        "name": "ChatGPT.exe",
+        "rss_mib": 215.7
+      },
+      {
+        "pid": 23648,
+        "name": "codex.exe",
+        "rss_mib": 193.1
+      }
+    ]
+  },
+  "ollama_before_model_load": {
+    "ram_available_mib": 3446.8
+  },
+  "inference": {
+    "model": "qwen2.5:1.5b",
+    "response": "O resultado de 17 + 25 é 42.",
+    "total_duration_ms": 3222.7,
+    "load_duration_ms": 1921.6,
+    "prompt_eval_count": 54,
+    "eval_count": 16,
+    "eval_duration_ms": 697.8,
+    "num_ctx": 2048
+  },
+  "model_loaded_after_inference": {
+    "duration_seconds": 1,
+    "sample_count": 1,
+    "cpu_percent_total_mean": 18.3,
+    "cpu_percent_total_max": 18.3,
+    "ram_available_mib_min": 3129.6,
+    "ram_available_mib_mean": 3129.6,
+    "ram_used_percent_mean": 73.1,
+    "model_process_rss_peak_mib": 1059.8,
+    "top_processes_at_end": [
+      {
+        "pid": 21160,
+        "name": "llama-server.exe",
+        "rss_mib": 1059.8
+      },
+      {
+        "pid": 21028,
+        "name": "ChatGPT.exe",
+        "rss_mib": 678.0
+      },
+      {
+        "pid": 8996,
+        "name": "OneDrive.exe",
+        "rss_mib": 421.0
+      },
+      {
+        "pid": 8672,
+        "name": "MsMpEng.exe",
+        "rss_mib": 384.2
+      },
+      {
+        "pid": 10544,
+        "name": "msedgewebview2.exe",
+        "rss_mib": 339.5
+      },
+      {
+        "pid": 12292,
+        "name": "explorer.exe",
+        "rss_mib": 325.6
+      },
+      {
+        "pid": 15096,
+        "name": "msedgewebview2.exe",
+        "rss_mib": 322.1
+      },
+      {
+        "pid": 19556,
+        "name": "ChatGPT.exe",
+        "rss_mib": 314.1
+      },
+      {
+        "pid": 18296,
+        "name": "WhatsApp.Root.exe",
+        "rss_mib": 292.2
+      },
+      {
+        "pid": 3200,
+        "name": "MemCompression",
+        "rss_mib": 249.3
+      },
+      {
+        "pid": 15860,
+        "name": "ChatGPT.exe",
+        "rss_mib": 219.0
+      },
+      {
+        "pid": 10448,
+        "name": "ChatGPT.exe",
+        "rss_mib": 218.1
+      }
+    ]
+  },
+  "loaded_resident_after_inference": {
+    "duration_seconds": 5.0,
+    "sample_count": 5,
+    "cpu_percent_total_mean": 3.1,
+    "cpu_percent_total_max": 3.7,
+    "ram_available_mib_min": 2367.8,
+    "ram_available_mib_mean": 2369.1,
+    "ram_used_percent_mean": 79.6,
+    "top_processes_at_end": [
+      {
+        "pid": 21160,
+        "name": "llama-server.exe",
+        "rss_mib": 1059.8
+      },
+      {
+        "pid": 21028,
+        "name": "ChatGPT.exe",
+        "rss_mib": 678.2
+      },
+      {
+        "pid": 8996,
+        "name": "OneDrive.exe",
+        "rss_mib": 421.0
+      },
+      {
+        "pid": 8672,
+        "name": "MsMpEng.exe",
+        "rss_mib": 383.9
+      },
+      {
+        "pid": 10544,
+        "name": "msedgewebview2.exe",
+        "rss_mib": 339.5
+      },
+      {
+        "pid": 12292,
+        "name": "explorer.exe",
+        "rss_mib": 325.6
+      },
+      {
+        "pid": 15096,
+        "name": "msedgewebview2.exe",
+        "rss_mib": 322.1
+      },
+      {
+        "pid": 19556,
+        "name": "ChatGPT.exe",
+        "rss_mib": 313.7
+      },
+      {
+        "pid": 18296,
+        "name": "WhatsApp.Root.exe",
+        "rss_mib": 292.1
+      },
+      {
+        "pid": 3200,
+        "name": "MemCompression",
+        "rss_mib": 249.3
+      },
+      {
+        "pid": 15860,
+        "name": "ChatGPT.exe",
+        "rss_mib": 219.2
+      },
+      {
+        "pid": 10448,
+        "name": "ChatGPT.exe",
+        "rss_mib": 217.9
+      }
+    ]
+  },
+  "run_error": null,
+  "raw_health_gates": {
+    "qwen25_7b_loaded": false,
+    "qwen3_4b_downloaded_or_loaded": false,
+    "other_processes_terminated": false,
+    "external_calls": false,
+    "credential_access": false
+  },
+  "interpretation": {
+    "safe_load_policy": "Require available RAM >= measured Ollama model peak RSS + 2048 MiB OS/app reserve + 25% of the measured model RSS. This is a conservative gate, not a guarantee.",
+    "model_peak_rss_mib": 1059.8,
+    "safe_minimum_available_ram_mib": 3372.8,
+    "note": "The current measurement captures total host RAM and top process RSS; Ollama may delegate the runner to a child process, so use process-group RSS if captured and do not infer a larger model's quality or footprint from this 1.5B run."
+  }
+}

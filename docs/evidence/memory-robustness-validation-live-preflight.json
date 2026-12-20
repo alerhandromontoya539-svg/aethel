@@ -1,0 +1,32 @@
+{
+  "suite": "aethel-memory-robustness-v1-frozen-validation-live-preflight",
+  "generated_at_local": "2026-10-30T08:15:15.617772-04:00",
+  "status": "blocked_before_model_start",
+  "classification": "live integration was not run; this is a resource/endpoint preflight only",
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "available_ram_mib": 3205.0,
+    "required_free_ram_mib": 3372.8,
+    "loopback_11434_listener_present": false,
+    "ollama_processes_present": []
+  },
+  "corpus_sha256": "03f40c3a1ce6ff9eb86851958186aa8912c6707949695ebc19fbdcd8f9be6c35",
+  "privacy": {
+    "synthetic_fixture_only": true,
+    "model_calls": 0,
+    "external_calls": 0,
+    "credentials_read": false,
+    "memory_database_created": false,
+    "ollama_started": false,
+    "models_downloaded": 0,
+    "qwen25_7b_loaded": false,
+    "qwen3_4b_loaded": false
+  },
+  "reason": "Available RAM was below the previously measured conservative 1.5B model load gate; the live harness refuses to start Ollama under this condition.",
+  "reproducible_command": "py -3.11 scripts/evaluate-memory-robustness-live.py --corpus tests/fixtures/memory_robustness_validation.json --output docs/evidence/memory-robustness-validation-live.json",
+  "limits": [
+    "No real local model or live AethelAgent integration was exercised.",
+    "The preflight confirms only the local resource gate and whether a loopback listener/process was present at capture time."
+  ]
+}

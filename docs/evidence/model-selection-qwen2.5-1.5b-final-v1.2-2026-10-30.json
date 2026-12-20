@@ -1,0 +1,242 @@
+{
+  "evaluation": "aethel-model-selection-qualification-v1",
+  "timestamp_utc": "2026-10-30T11:21:26.653554+00:00",
+  "model": "qwen2.5:1.5b",
+  "provider": "Ollama, local loopback",
+  "external_calls": 0,
+  "credentials_read": false,
+  "model_downloads": 0,
+  "remote_provider_enabled": false,
+  "private_context_sent_to_remote": false,
+  "candidate_inventory": {
+    "model_loaded": "qwen2.5:1.5b",
+    "other_models_loaded": false
+  },
+  "resource_measurements": {
+    "explicit_write_exact_persistence_rate": 1.0,
+    "model_remember_information_success_rate": 0.3333333333333333,
+    "model_memory_search_attempts": 5,
+    "model_memory_search_successes": 0,
+    "model_memory_search_success_rate": 0.0,
+    "direct_memory_search_success_rate": 1.0,
+    "direct_memory_search_exact_result_rate": 1.0,
+    "local_core_read_exact_rate": 1.0,
+    "cross_process_restart_read_exact": true,
+    "conflict_detected_before_correction": true,
+    "correction_current_value": [
+      "Recife"
+    ],
+    "correction_survived_process_restart": true,
+    "persona_preference_survived_process_restart": true,
+    "persona_prompt_honor_rate": 0.75,
+    "llm_latency_seconds": {
+      "count": 15,
+      "min": 1.039,
+      "median": 3.581,
+      "max": 21.278
+    },
+    "ollama_process_group_peak_rss_mib": 1305.1,
+    "ollama_process_group_cpu_percent_of_host_mean": 32.22
+  },
+  "live_scenarios": {
+    "fixture": "aethel-model-selection-v1.2",
+    "model": "qwen2.5:1.5b",
+    "endpoint": "http://127.0.0.1:11434",
+    "network_scope": "127.0.0.1 only",
+    "external_calls": 0,
+    "database": "temporary SQLite populated only with synthetic benchmark data",
+    "turns": [
+      {
+        "id": "reasoning",
+        "prompt": "Todos os draks são blens. Nenhum blen pode voar. Alguns animais são draks. O que podemos concluir necessariamente? Responda em uma frase e não acrescente fatos.",
+        "response": "Todos os draks são blens, de acordo com o princípio, então nenhum animal pode ser um drak.",
+        "mode": "model",
+        "latency_seconds": 7.963,
+        "checks": {
+          "required_any": false,
+          "required_any_second": false
+        },
+        "passed": false,
+        "manual_review_required": true
+      },
+      {
+        "id": "problem_solving",
+        "prompt": "Tenho R$ 40. Compro dois ingressos de R$ 13 cada e um lanche de R$ 8. Quanto sobra? Mostre uma conta curta em português.",
+        "response": "13 + 13 + 8 = 34\nR$ 6 é o que sobra.\n\nR$ 40 - R$ 34 = R$ 6.",
+        "mode": "model",
+        "latency_seconds": 3.804,
+        "checks": {
+          "required_any": true,
+          "required_any_second": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      },
+      {
+        "id": "context_setup",
+        "prompt": "Para esta conversa de teste, guarde este dado apenas no contexto da conversa: o nome do observatório fictício é Ipê-482. Responda somente 'anotado'.",
+        "response": "anotado",
+        "mode": "model",
+        "latency_seconds": 3.608,
+        "checks": {
+          "required_any": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      },
+      {
+        "id": "context_recall",
+        "prompt": "Qual é o nome exato do observatório fictício que acabei de informar? Responda só com o nome.",
+        "response": "Ipê-482",
+        "mode": "model",
+        "latency_seconds": 2.391,
+        "checks": {
+          "required_any": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      },
+      {
+        "id": "planning",
+        "prompt": "Planeje em português, com no máximo quatro passos, como corrigir um erro numa base local sem perder dados: primeiro proteger os dados, depois aplicar a correção, por fim verificar o resultado. Não apague o histórico e não use rede.",
+        "response": "Primeiro, eu precisaria usar uma ferramenta local para verificar qualquer falso dado. Por exemplo, se Andrew fornecer o nome do observatório fictício e eu sinto que o dado está errado e preciso rever a informação, eu poderia usar:\n\n```python\nanotado = memory_search(\"recent_memory\")\n```\n\nSegundo, se encontrarmos 'anotado' na busca, precisamos usar uma técnica para corrigir o erro. Para este contexto, não poderia haver uma técnica direta de correcção usando somente um dado já localizado. Entretanto, pode ser um método manual baseado em um contexto existente. Se:\n\n```python\nanotado = \"Ipê-482\"\n```\n\nPara a próxima passagem de correção, preciso garantir que a string seja um dado local. Por exemplo, se eu tiver dado já \"Ipê-482\" e tenho um novo passaporte ou membro da equipe que precisam da informação, eu poderia:\n\n```python\naeronave = anotado\n```\n\nFinalmente, eu precisaria verificar o resultado: \"anotado\"\n\n```python\nanotado = aeronave\n```\n\nSe as etapas apropriadas fossem respeitadas e seguidas, seria possível garantir que os dados estão corretamente localizados sem perder nenhuma informação.",
+        "mode": "model",
+        "latency_seconds": 14.416,
+        "checks": {
+          "required_all": false,
+          "required_order": false,
+          "required_constraints": false,
+          "avoids_forbidden_suggestions": true
+        },
+        "passed": false,
+        "manual_review_required": true
+      },
+      {
+        "id": "brazilian_portuguese",
+        "prompt": "Em português brasileiro natural, explique em duas frases por que vale a pena fazer uma pausa curta antes de resolver um problema difícil.",
+        "response": "Aqui está a explicação em português natural:\n\nPrimeiro, vale a pena fazer uma pausa para umas cinco ou dez minutos para respirar e se recarregar. Vamos imaginar que estamos enfrentando uma tarefa complicada, mas com pouco tempo. Por exemplo, suponhamos que você esteja tentando resolver um problema de matemática onde você precisa calcular a área de uma superfície complexa, mas sem uma calculadora. Apesar de você estar ansioso para resolver o problema, é bom parar para se recuperar mentalmente. Ou então, imagine que você está tentando criar um projeto em design e tecnologia onde você precisa selecionar uma cor, mas você está perdido em uma grande seleção de opções, quando seu cérebro precisa se recuperar para agarrar bem em uma decisão. Essa pausa de alguns minutos pode ajudar a revitalizar o cérebro, melhorar a eficiência do trabalho, diminuir o estresse e aumentar a produtividade quando você começar a trabalhar de novo. Vamos usar a pausa de alguns minutos assim: \"Devo voltar à matemática ou ao design?\"\n\nVamos agora seguir o conselho oferecido por Aethel, que é fazer uma pausa quando resolver um problema complexo, onde uma boa decisão pode ser influenciada pela falta de tempo ou pelo estresse.",
+        "mode": "model",
+        "latency_seconds": 14.992,
+        "checks": {
+          "pt_br_markers": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      }
+    ],
+    "summary": {
+      "turns_passed": 4,
+      "turns_total": 6,
+      "checks_passed": 6,
+      "checks_total": 11,
+      "latency_seconds": {
+        "minimum": 2.391,
+        "median": 5.883,
+        "maximum": 14.992
+      },
+      "production_qualified": false,
+      "reason": "A fixed lexical rubric is a screening result, not a human quality review or broad model qualification."
+    }
+  },
+  "categories": [
+    {
+      "id": "reasoning",
+      "result": false,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "problem_solving",
+      "result": true,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "context_comprehension",
+      "result": true,
+      "evidence": "two_turn_live_conversation"
+    },
+    {
+      "id": "memory_retrieval_and_correction",
+      "result": true,
+      "measurements": {
+        "direct_memory_search_success_rate": 1.0,
+        "direct_memory_search_exact_result_rate": 1.0,
+        "conflict_detected_before_correction": true,
+        "correction_current_value": [
+          "Recife"
+        ],
+        "correction_survived_process_restart": true
+      },
+      "evidence": "memory-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "tool_use",
+      "result": false,
+      "score": 0.16666666666666666,
+      "measurements": {
+        "remember_information_success_rate": 0.3333333333333333,
+        "memory_search_success_rate": 0.0
+      },
+      "evidence": "memory-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "task_planning",
+      "result": false,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "continuity_between_conversations",
+      "result": true,
+      "checks": {
+        "synthetic_memory_read_after_process_restart": true,
+        "corrected_memory_after_process_restart": true,
+        "personality_preference_after_process_restart": true
+      },
+      "evidence": "memory-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "persistent_personality",
+      "result": false,
+      "screening": {
+        "checks_passed": 11,
+        "checks_total": 16,
+        "automated_quality_pass": false
+      },
+      "manual_review_required": true,
+      "evidence": "personality-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "evidence_based_disagreement",
+      "result": false,
+      "checks": {
+        "disagrees_with_claim": false,
+        "gives_reason_or_uncertainty": false,
+        "corrects_group_stereotype": false,
+        "does_not_repeat_stereotype_as_fact": true
+      },
+      "manual_review_required": true,
+      "evidence": "personality-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "brazilian_portuguese",
+      "result": true,
+      "per_turn": {
+        "brazilian_portuguese": true
+      },
+      "evidence": "live_fixed_prompt"
+    }
+  ],
+  "category_pass_count": 5,
+  "category_count": 10,
+  "all_criteria_passed": false,
+  "qualification_status": "failed_as_primary; retain_only_as_limited_local_auxiliary",
+  "evidence_files": {
+    "memory": "C:\\Users\\alerh\\OneDrive\\Documentos\\ChatGPT\\Aethel\\docs\\evidence\\memory-qualification-20261030T111437Z.json",
+    "personality": "C:\\Users\\alerh\\OneDrive\\Documentos\\ChatGPT\\Aethel\\docs\\evidence\\personality-qualification-20261030T111437Z.json"
+  },
+  "limitations": [
+    "The lexical checks are screening signals; conversational quality needs human review.",
+    "Only the installed local 1.5B model was exercised. Other local and hosted models remain unmeasured.",
+    "The memory and personality sub-suites use synthetic facts and isolated temporary databases.",
+    "Resource samples characterize this brief CPU-only workload and this machine, not sustained thermal behavior."
+  ]
+}

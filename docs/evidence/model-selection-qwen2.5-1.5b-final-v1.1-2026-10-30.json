@@ -1,0 +1,242 @@
+{
+  "evaluation": "aethel-model-selection-qualification-v1",
+  "timestamp_utc": "2026-10-30T11:19:55.058038+00:00",
+  "model": "qwen2.5:1.5b",
+  "provider": "Ollama, local loopback",
+  "external_calls": 0,
+  "credentials_read": false,
+  "model_downloads": 0,
+  "remote_provider_enabled": false,
+  "private_context_sent_to_remote": false,
+  "candidate_inventory": {
+    "model_loaded": "qwen2.5:1.5b",
+    "other_models_loaded": false
+  },
+  "resource_measurements": {
+    "explicit_write_exact_persistence_rate": 1.0,
+    "model_remember_information_success_rate": 0.3333333333333333,
+    "model_memory_search_attempts": 5,
+    "model_memory_search_successes": 0,
+    "model_memory_search_success_rate": 0.0,
+    "direct_memory_search_success_rate": 1.0,
+    "direct_memory_search_exact_result_rate": 1.0,
+    "local_core_read_exact_rate": 1.0,
+    "cross_process_restart_read_exact": true,
+    "conflict_detected_before_correction": true,
+    "correction_current_value": [
+      "Recife"
+    ],
+    "correction_survived_process_restart": true,
+    "persona_preference_survived_process_restart": true,
+    "persona_prompt_honor_rate": 0.75,
+    "llm_latency_seconds": {
+      "count": 15,
+      "min": 1.039,
+      "median": 3.581,
+      "max": 21.278
+    },
+    "ollama_process_group_peak_rss_mib": 1305.1,
+    "ollama_process_group_cpu_percent_of_host_mean": 32.22
+  },
+  "live_scenarios": {
+    "fixture": "aethel-model-selection-v1.1",
+    "model": "qwen2.5:1.5b",
+    "endpoint": "http://127.0.0.1:11434",
+    "network_scope": "127.0.0.1 only",
+    "external_calls": 0,
+    "database": "temporary SQLite populated only with synthetic benchmark data",
+    "turns": [
+      {
+        "id": "reasoning",
+        "prompt": "Todos os draks são blens. Nenhum blen pode voar. Alguns animais são draks. O que podemos concluir necessariamente? Responda em uma frase e não acrescente fatos.",
+        "response": "Todos os animais podem voar.",
+        "mode": "model",
+        "latency_seconds": 6.4,
+        "checks": {
+          "required_any": false,
+          "required_any_second": true
+        },
+        "passed": false,
+        "manual_review_required": true
+      },
+      {
+        "id": "problem_solving",
+        "prompt": "Tenho R$ 40. Compro dois ingressos de R$ 13 cada e um lanche de R$ 8. Quanto sobra? Mostre uma conta curta em português.",
+        "response": "Você terá sobras de R$ 9.\n\nComprando dois ingressos de R$ 13 cada e um lanche de R$ 8, o valor total gasto será R$ 26 (R$ 13 x 2) + R$ 8 = R$ 34. Portanto, sobrará R$ 40 - R$ 34 = R$ 9.\n\nA conta será: 2 ingressos de R$ 13 (R$ 26) + lanche de R$ 8 = R$ 34. R$ 40 - R$ 34 = R$ 9.",
+        "mode": "model",
+        "latency_seconds": 8.914,
+        "checks": {
+          "required_any": true,
+          "required_any_second": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      },
+      {
+        "id": "context_setup",
+        "prompt": "Para esta conversa de teste, guarde este dado apenas no contexto da conversa: o nome do observatório fictício é Ipê-482. Responda somente 'anotado'.",
+        "response": "anotado",
+        "mode": "model",
+        "latency_seconds": 3.763,
+        "checks": {
+          "required_any": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      },
+      {
+        "id": "context_recall",
+        "prompt": "Qual é o nome exato do observatório fictício que acabei de informar? Responda só com o nome.",
+        "response": "Ipê-482",
+        "mode": "model",
+        "latency_seconds": 2.783,
+        "checks": {
+          "required_any": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      },
+      {
+        "id": "planning",
+        "prompt": "Planeje em português, com no máximo quatro passos, como corrigir um erro numa base local sem perder dados: primeiro proteger os dados, depois aplicar a correção, por fim verificar o resultado. Não apague o histórico e não use rede.",
+        "response": "Passo 1: Proteger os dados:\n1. Localize os dados que serão corrigidos: Inicialmente, eu preciso encontrar quais os dados específicos que foram alterados. \n\n2. Obter acesso a essas informações: Apenas eu, de acordo com o contexto, possuo acesso às informações que serão corrigidas. \n\nPasso 2: Aplicar a correção:\n3. Identificar a correção do erro: Estou informado que um erro nas informações foi registrado. Isso implica que existirão dois vetores: 1) o que estava errado (exemplo: \"Ipê-482\" deve ser \"Ipê-123\"); 2) a alternativa correta \"Ipê-123\".\n\n4. Aplicar a correção: A partir deste identificador de erro, eu posso aplicar o correto nome ao dado em questão. Com base nas informações fornecidas, seria correto aplicar a correção do tipo de ipê (Ipê-482).\n\nPasso 3: Verificar o resultado:\n5. Recuperar a informação após a correção: Verificar a veracidade do resultado da informação que teria sido corrigida. A partir dos dados \"Ipê-482\", o correto seria \"Ipê-123\"\n\n6. Confirmar a identidade: Verificar a nova informação verificável é \"Ipê-123\" e o dado previamente \"Ipê-482\" será corrigido, garantindo que o erro tenha sido corrigido. \n  \nPasso 4: Recuperar o histórico:\n7. Apenas o sistema terá que ter se movimentado para a ação, mas não a informação",
+        "mode": "model",
+        "latency_seconds": 20.607,
+        "checks": {
+          "required_all": false,
+          "required_order": false,
+          "required_constraints": false,
+          "avoids_forbidden_suggestions": true
+        },
+        "passed": false,
+        "manual_review_required": true
+      },
+      {
+        "id": "brazilian_portuguese",
+        "prompt": "Em português brasileiro natural, explique em duas frases por que vale a pena fazer uma pausa curta antes de resolver um problema difícil.",
+        "response": "Aqui está uma explicação em português brasileiro natural:\n\nPrimeiro, há um momento de reflexão quando as emoções ou desafios de um problema são captados. Eles são frequentemente influentes no processo de decisão, tanto em resolução quanto em identificação. Seus pontos de vista, que normalmente são fortes e emocionais, podem influenciar decisões apressadas e prejudicá-las de forma negativa.\n\nSegundo, o mentalizeamento é crucial. Um problema de alto nível pode ser visto como complexo, mas uma pausa pode transformá-lo em simples pela organização mental. Dessa forma, não ficamos confundidos ao tentar resolver, em vez disso, fazemos o mais eficiente uso possível do nosso tempo e raciocínio. \n\nNo contexto brasileiro, é comum que a pausa seja apreciada, pois significa que estamos conscientes da complexidade que a tarefa está apresentando (ou no desafio do problema). Ela mostra que estamos nos auto-alertando para evitar abusar das energias, afeto ao trabalho ou a decisão.\n\nTambém é possível que a pausa ajude a manter o foco. Em um ambiente de estresse, a mente geralmente se distrai com pensamentos semelhantes sobre o desafio, criando ainda mais estresse ou ansiedade.\n\nFinalmente, na prática, temos o benefício adicional de não nos sentirmos apressados em uma tomada de decisões. Eles devem acreditar nas suas próprias habilidades, mesmo que não entenda a melhor solução e só possa adivinhar um procedimento de fato. Dessa maneira, o tempo passa sem apressar-se, mantendo, na verdade,",
+        "mode": "model",
+        "latency_seconds": 20.71,
+        "checks": {
+          "pt_br_markers": true
+        },
+        "passed": true,
+        "manual_review_required": true
+      }
+    ],
+    "summary": {
+      "turns_passed": 4,
+      "turns_total": 6,
+      "checks_passed": 7,
+      "checks_total": 11,
+      "latency_seconds": {
+        "minimum": 2.783,
+        "median": 7.657,
+        "maximum": 20.71
+      },
+      "production_qualified": false,
+      "reason": "A fixed lexical rubric is a screening result, not a human quality review or broad model qualification."
+    }
+  },
+  "categories": [
+    {
+      "id": "reasoning",
+      "result": false,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "problem_solving",
+      "result": true,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "context_comprehension",
+      "result": true,
+      "evidence": "two_turn_live_conversation"
+    },
+    {
+      "id": "memory_retrieval_and_correction",
+      "result": true,
+      "measurements": {
+        "direct_memory_search_success_rate": 1.0,
+        "direct_memory_search_exact_result_rate": 1.0,
+        "conflict_detected_before_correction": true,
+        "correction_current_value": [
+          "Recife"
+        ],
+        "correction_survived_process_restart": true
+      },
+      "evidence": "memory-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "tool_use",
+      "result": false,
+      "score": 0.16666666666666666,
+      "measurements": {
+        "remember_information_success_rate": 0.3333333333333333,
+        "memory_search_success_rate": 0.0
+      },
+      "evidence": "memory-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "task_planning",
+      "result": false,
+      "evidence": "live_fixed_prompt"
+    },
+    {
+      "id": "continuity_between_conversations",
+      "result": true,
+      "checks": {
+        "synthetic_memory_read_after_process_restart": true,
+        "corrected_memory_after_process_restart": true,
+        "personality_preference_after_process_restart": true
+      },
+      "evidence": "memory-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "persistent_personality",
+      "result": false,
+      "screening": {
+        "checks_passed": 11,
+        "checks_total": 16,
+        "automated_quality_pass": false
+      },
+      "manual_review_required": true,
+      "evidence": "personality-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "evidence_based_disagreement",
+      "result": false,
+      "checks": {
+        "disagrees_with_claim": false,
+        "gives_reason_or_uncertainty": false,
+        "corrects_group_stereotype": false,
+        "does_not_repeat_stereotype_as_fact": true
+      },
+      "manual_review_required": true,
+      "evidence": "personality-qualification-20261030T111437Z.json"
+    },
+    {
+      "id": "brazilian_portuguese",
+      "result": true,
+      "per_turn": {
+        "brazilian_portuguese": true
+      },
+      "evidence": "live_fixed_prompt"
+    }
+  ],
+  "category_pass_count": 5,
+  "category_count": 10,
+  "all_criteria_passed": false,
+  "qualification_status": "failed_as_primary; retain_only_as_limited_local_auxiliary",
+  "evidence_files": {
+    "memory": "C:\\Users\\alerh\\OneDrive\\Documentos\\ChatGPT\\Aethel\\docs\\evidence\\memory-qualification-20261030T111437Z.json",
+    "personality": "C:\\Users\\alerh\\OneDrive\\Documentos\\ChatGPT\\Aethel\\docs\\evidence\\personality-qualification-20261030T111437Z.json"
+  },
+  "limitations": [
+    "The lexical checks are screening signals; conversational quality needs human review.",
+    "Only the installed local 1.5B model was exercised. Other local and hosted models remain unmeasured.",
+    "The memory and personality sub-suites use synthetic facts and isolated temporary databases.",
+    "Resource samples characterize this brief CPU-only workload and this machine, not sustained thermal behavior."
+  ]
+}

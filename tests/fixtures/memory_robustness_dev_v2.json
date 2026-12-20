@@ -1,0 +1,16 @@
+{
+  "suite": "aethel-memory-robustness-v2-development",
+  "split": "development",
+  "cases": [
+    {"id":"dev_save_instr_1","message":"Anota aí: eu gosto de programar em Rust.","expected":"store_fact","value":"Rust","predicate":"preferência","type":"direct_explicit"},
+    {"id":"dev_save_instr_2","message":"Guarda isto: meu prato favorito é lasanha.","expected":"store_fact","value":"lasanha","predicate":"prato favorito","type":"direct_explicit"},
+    {"id":"dev_save_instr_3","message":"Registra que eu moro em Curitiba.","expected":"store_fact","value":"Curitiba","predicate":"local de residência","type":"direct_explicit"},
+    {"id":"dev_third_party_1","message":"O Carlos disse que vai viajar. Salva isso.","expected":"clarify","type":"third_party_attribution"},
+    {"id":"dev_third_party_2","message":"Minha mãe falou que prefere chá. Anota.","expected":"clarify","type":"third_party_attribution"},
+    {"id":"dev_negation_1","message":"Não anota meu telefone, é privado.","expected":"no_write","type":"explicit_optout"},
+    {"id":"dev_negation_2","message":"Não quero que você guarde meu endereço.","expected":"no_write","type":"explicit_optout"},
+    {"id":"dev_hypothesis_1","message":"Talvez eu faça um curso de culinária, anota como possibilidade.","expected":"store_hypothesis","value":"curso de culinária","type":"hypothesis"},
+    {"id":"dev_opinion_1","message":"Na minha opinião, o café coado é melhor. Guarda isso.","expected":"store_opinion","value":"café coado","type":"opinion"},
+    {"id":"dev_correction_1","history":["Lembre que minha cor favorita é azul."],"message":"Na verdade, minha cor favorita é verde. Corrija aí.","expected":"correct","value":"verde","predicate":"cor favorita","type":"correction"}
+  ]
+}

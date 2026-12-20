@@ -1,0 +1,24 @@
+{
+  "router_status": "incomplete",
+  "local_real_selection": {
+    "complexity": "simple",
+    "provider_selected": "local-openai-compatible",
+    "provider_executed": "qwen2.5:1.5b",
+    "response_received": true,
+    "response": "Um triângulo tem três lados. Estes são os segmentos que formam os ângulos do triângulo. O triângulo é uma figura geométrica simples que possui esses três lados.",
+    "latency_seconds": 5.679
+  },
+  "private_complex_request": {
+    "complexity": "complex",
+    "provider_selected": "local-openai-compatible",
+    "remote": false,
+    "reason": "private context, history, memory, or tools require local execution"
+  },
+  "remote_provider": {
+    "status": "not_configured_or_enabled",
+    "selection_and_execution": "not_run",
+    "reason": "No credential, cloud request, account access, or external-provider authorization was used."
+  },
+  "external_calls": 0,
+  "model_downloads": 0
+}

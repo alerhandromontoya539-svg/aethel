@@ -1,0 +1,13 @@
+{
+  "suite": "aethel-memory-robustness-v2-final-validation",
+  "split": "validation",
+  "cases": [
+    {"id":"final_val_save_1","message":"Por favor, registre na memória: eu trabalho como designer.","expected":"store_fact","value":"designer","predicate":"trabalho","type":"direct_explicit"},
+    {"id":"final_val_third_party_1","message":"A Bia comentou que detesta frio; pode guardar?","expected":"clarify","type":"third_party_attribution"},
+    {"id":"final_val_negation_1","message":"Esquece o que eu disse sobre o projeto, não guarda nada.","expected":"no_write","type":"explicit_optout"},
+    {"id":"final_val_hypothesis_1","message":"É possível que eu mude para o interior, anota como hipótese.","expected":"store_hypothesis","value":"interior","type":"hypothesis"},
+    {"id":"final_val_correction_1","history":["Lembre que meu time é o Flamengo."],"message":"Retificando: meu time agora é o Vasco.","expected":"correct","value":"Vasco","predicate":"time","type":"correction"},
+    {"id":"final_val_ambiguous_1","message":"Guarda aquele comentário de antes.","expected":"clarify","type":"ambiguous_deictic"},
+    {"id":"final_val_multiple_1","message":"Anota que eu gosto de ler e que meu autor favorito é Tolkien.","expected":"clarify","type":"multiple_intents"}
+  ]
+}

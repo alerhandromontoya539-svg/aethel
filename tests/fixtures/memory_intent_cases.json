@@ -1,0 +1,28 @@
+{
+  "suite": "aethel-memory-intent-v1",
+  "description": "Fixed Portuguese/English intent examples reviewed for core memory orchestration; no model or network calls.",
+  "cases": [
+    {"id":"save_personal_fact","text":"Lembre que minha cidade é Manaus.","save":true,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_preference","text":"Por favor, guarde que minha cor favorita é azul.","save":true,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_polite","text":"Você pode lembrar que meu apelido é Lia.","save":true,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_with_connector","text":"E registre que prefiro respostas curtas.","save":true,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_negative_forget","text":"Não esqueça que minha reunião é às 15h.","save":true,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_english","text":"Remember that my city is Manaus.","save":true,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_negative_dont_remember","text":"Não lembre que minha cidade é Manaus.","save":false,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_negative_dont_store","text":"Não guarde que minha cor favorita é azul.","save":false,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_vague","text":"Lembre disso.","save":false,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"save_casual_statement","text":"Minha cidade é Manaus.","save":false,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"lookup_explicit","text":"Consulte sua memória local: qual é minha cor favorita?","save":false,"lookup":true,"correction":false,"correction_parse":true},
+    {"id":"lookup_remember","text":"Você se lembra da minha cor favorita?","save":false,"lookup":true,"correction":false,"correction_parse":true},
+    {"id":"lookup_prior_disclosure","text":"O que eu te disse sobre minha cidade?","save":false,"lookup":true,"correction":false,"correction_parse":true},
+    {"id":"lookup_profile","text":"Qual é minha cor favorita?","save":false,"lookup":true,"correction":false,"correction_parse":true},
+    {"id":"lookup_english","text":"What did I tell you about my city?","save":false,"lookup":true,"correction":false,"correction_parse":true},
+    {"id":"lookup_elephants","text":"Pesquise sobre a memória dos elefantes.","save":false,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"lookup_human_memory","text":"Explique como funciona a memória humana.","save":false,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"lookup_opinion","text":"O que você acha da memória humana?","save":false,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"correction_exact","text":"Por favor, corrija minha cidade para Recife.","save":false,"lookup":false,"correction":true,"correction_parse":true},
+    {"id":"correction_vague","text":"Corrija minha cidade.","save":false,"lookup":false,"correction":true,"correction_parse":false},
+    {"id":"correction_nonintent","text":"Minha cidade agora é Recife.","save":false,"lookup":false,"correction":false,"correction_parse":true},
+    {"id":"correction_memory_target","text":"Atualize na memória minha cidade para Recife.","save":false,"lookup":false,"correction":true,"correction_parse":true}
+  ]
+}

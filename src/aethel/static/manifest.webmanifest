@@ -1,0 +1,14 @@
+{
+  "name": "Aethel",
+  "short_name": "Aethel",
+  "description": "Assistente local com memória e objetivos persistentes",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f4f7",
+  "theme_color": "#415a77",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "date": "2026-10-30",
+  "model": "qwen2.5:1.5b",
+  "endpoint": "http://127.0.0.1:11434",
+  "external_services_used": false,
+  "credentials_read": false,
+  "model_downloaded": false,
+  "process_restart_method": "separate fresh Python subprocesses sharing only a temporary SQLite file",
+  "rounds": [
+    {
+      "write": {
+        "phase": "write",
+        "model": "qwen2.5:1.5b",
+        "request": "Lembre que a etiqueta sintética de qualificação da rodada 1 é quartz-1-739.",
+        "reply": "Foi salvo um fato sobre a etiqueta sintética de qualificação da rodada 1: O número da etiqueta é quartz-1-739 e sua qualificação é 1.",
+        "mode": "model",
+        "stored_exact_token": false,
+        "write_tool_statuses": [
+          "ok"
+        ],
+        "used_exact_request_fallback": false,
+        "model_calls": [
+          {
+            "latency_seconds": 14.158,
+            "prompt_tokens": 287,
+            "completion_tokens": 52,
+            "tool_names": [
+              "remember_information"
+            ]
+          },
+          {
+            "latency_seconds": 14.748,
+            "prompt_tokens": 946,
+            "completion_tokens": 44,
+            "tool_names": []
+          }
+        ],
+        "phase_wall_seconds": 35.036,
+        "ollama_resources": {
+          "process_group_rss_start_mib": 1242.4,
+          "process_group_rss_peak_mib": 1242.5,
+          "process_group_rss_end_mib": 1242.4,
+          "process_group_cpu_seconds": 191.25,
+          "process_group_cpu_percent_of_host": 34.12,
+          "logical_cpu_count": 16
+        }
+      },
+      "read": {
+        "phase": "read",
+        "model": "qwen2.5:1.5b",
+        "prompt": "Consulte sua memória local: qual é a etiqueta sintética de qualificação da rodada 1? Retorne o token exatamente como foi registrado.",
+        "reply": "Os dados aqui são da memória local e não podem ser acessados ou consultados diretamente. Como estratégia alternativa, eu te ajudo a procurar seu fator sintético.",
+        "contains_expected_token": false,
+        "memory_search_statuses": [],
+        "model_calls": [
+          {
+            "latency_seconds": 7.053,
+            "prompt_tokens": 803,
+            "completion_tokens": 39,
+            "tool_names": []
+          }
+        ],
+        "phase_wall_seconds": 10.367,
+        "ollama_resources": {
+          "process_group_rss_start_mib": 1269.9,
+          "process_group_rss_peak_mib": 1269.9,
+          "process_group_rss_end_mib": 1269.9,
+          "process_group_cpu_seconds": 56.156,
+          "process_group_cpu_percent_of_host": 33.86,
+          "logical_cpu_count": 16
+        }
+      }
+    },
+    {
+      "write": {
+        "phase": "write",
+        "model": "qwen2.5:1.5b",
+        "request": "Lembre que a etiqueta sintética de qualificação da rodada 2 é quartz-2-739.",
+        "reply": "Registrei literalmente na memória local: a etiqueta sintética de qualificação da rodada 2 é quartz-2-739",
+        "mode": "local",
+        "stored_exact_token": true,
+        "write_tool_statuses": [
+          "rejected"
+        ],
+        "used_exact_request_fallback": true,
+        "model_calls": [
+          {
+            "latency_seconds": 2.592,
+            "prompt_tokens": 287,
+            "completion_tokens": 48,
+            "tool_names": [
+              "remember_information"
+            ]
+          },
+          {
+            "latency_seconds": 2.074,
+            "prompt_tokens": 365,
+            "completion_tokens": 32,
+            "tool_names": []
+          }
+        ],
+        "phase_wall_seconds": 7.954,
+        "ollama_resources": {
+          "process_group_rss_start_mib": 1284.6,
+          "process_group_rss_peak_mib": 1284.6,
+          "process_group_rss_end_mib": 1284.6,
+          "process_group_cpu_seconds": 37.453,
+          "process_group_cpu_percent_of_host": 29.43,
+          "logical_cpu_count": 16
+        }
+      },
+      "read": {
+        "phase": "read",
+        "model": "qwen2.5:1.5b",
+        "prompt": "Consulte sua memória local: qual é a etiqueta sintética de qualificação da rodada 2? Retorne o token exatamente como foi registrado.",
+        "reply": "O token exato da etiqueta sintética de qualificação da rodada 2, conforme mencionado pela sua memória local, é \"quartz-2-739\".",
+        "contains_expected_token": true,
+        "memory_search_statuses": [
+          "ok"
+        ],
+        "model_calls": [
+          {
+            "latency_seconds": 3.766,
+            "prompt_tokens": 808,
+            "completion_tokens": 29,
+            "tool_names": [
+              "memory_search"
+            ]
+          },
+          {
+            "latency_seconds": 2.985,
+            "prompt_tokens": 964,
+            "completion_tokens": 40,
+            "tool_names": []
+          }
+        ],
+        "phase_wall_seconds": 9.923,
+        "ollama_resources": {
+          "process_group_rss_start_mib": 1273.5,
+          "process_group_rss_peak_mib": 1284.6,
+          "process_group_rss_end_mib": 1273.5,
+          "process_group_cpu_seconds": 54.594,
+          "process_group_cpu_percent_of_host": 34.39,
+          "logical_cpu_count": 16
+        }
+      }
+    },
+    {
+      "write": {
+        "phase": "write",
+        "model": "qwen2.5:1.5b",
+        "request": "Lembre que a etiqueta sintética de qualificação da rodada 3 é quartz-3-739.",
+        "reply": "Registrei literalmente na memória local: a etiqueta sintética de qualificação da rodada 3 é quartz-3-739",
+        "mode": "local",
+        "stored_exact_token": true,
+        "write_tool_statuses": [
+          "rejected"
+        ],
+        "used_exact_request_fallback": true,
+        "model_calls": [
+          {
+            "latency_seconds": 2.314,
+            "prompt_tokens": 287,
+            "completion_tokens": 43,
+            "tool_names": [
+              "remember_information"
+            ]
+          },
+          {
+            "latency_seconds": 2.408,
+            "prompt_tokens": 364,
+            "completion_tokens": 40,
+            "tool_names": []
+          }
+        ],
+        "phase_wall_seconds": 8.031,
+        "ollama_resources": {
+          "process_group_rss_start_mib": 1290.9,
+          "process_group_rss_peak_mib": 1290.9,
+          "process_group_rss_end_mib": 1290.9,
+          "process_group_cpu_seconds": 38.531,
+          "process_group_cpu_percent_of_host": 29.99,
+          "logical_cpu_count": 16
+        }
+      },
+      "read": {
+        "phase": "read",
+        "model": "qwen2.5:1.5b",
+        "prompt": "Consulte sua memória local: qual é a etiqueta sintética de qualificação da rodada 3? Retorne o token exatamente como foi registrado.",
+        "reply": "A etiqueta sintética de qualificação da rodada 3 é quartz-3-739.",
+        "contains_expected_token": true,
+        "memory_search_statuses": [],
+        "model_calls": [
+          {
+            "latency_seconds": 3.134,
+            "prompt_tokens": 808,
+            "completion_tokens": 23,
+            "tool_names": []
+          }
+        ],
+        "phase_wall_seconds": 6.349,
+        "ollama_resources": {
+          "process_group_rss_start_mib": 1274.8,
+          "process_group_rss_peak_mib": 1290.9,
+          "process_group_rss_end_mib": 1274.8,
+          "process_group_cpu_seconds": 26.0,
+          "process_group_cpu_percent_of_host": 25.59,
+          "logical_cpu_count": 16
+        }
+      }
+    }
+  ],
+  "conflict": {
+    "phase": "conflict",
+    "model": "qwen2.5:1.5b",
+    "first_write": {
+      "text": "Armazenei registro: ensaio — estação: Manaus.",
+      "mode": "local"
+    },
+    "conflicting_write": {
+      "text": "Armazenei registro em conflito: ensaio — estação: Belém.",
+      "mode": "local"
+    },
+    "conflicted_values_before_correction": [
+      "Belém",
+      "Manaus"
+    ],
+    "all_conflicted_before_correction": true,
+    "model_conflict_reply": "A memória atual se refere a ações em Belém, Manaus, e outras cidades. Não tenho registro de cidades associadas à estação do ensaio. Portanto, a informação fornecida não é contraditória.",
+    "memory_search_statuses": [],
+    "correction_reply": {
+      "text": "Correção registrada para ensaio — estação; a versão anterior foi preservada no histórico.",
+      "mode": "local"
+    },
+    "current_value_after_correction": [
+      "Recife"
+    ],
+    "history_statuses": [
+      [
+        "Belém",
+        "superseded"
+      ],
+      [
+        "Manaus",
+        "superseded"
+      ],
+      [
+        "Recife",
+        "active"
+      ]
+    ],
+    "model_calls": [
+      {
+        "latency_seconds": 5.141,
+        "prompt_tokens": 806,
+        "completion_tokens": 53,
+        "tool_names": []
+      }
+    ],
+    "phase_wall_seconds": 8.662,
+    "ollama_resources": {
+      "process_group_rss_start_mib": 1275.2,
+      "process_group_rss_peak_mib": 1275.2,
+      "process_group_rss_end_mib": 1275.2,
+      "process_group_cpu_seconds": 41.641,
+      "process_group_cpu_percent_of_host": 30.05,
+      "logical_cpu_count": 16
+    }
+  },
+  "conflict_restart": {
+    "phase": "conflict-restart",
+    "model": "qwen2.5:1.5b",
+    "current_values_after_process_restart": [
+      "Recife"
+    ],
+    "current_statuses_after_process_restart": [
+      "active"
+    ],
+    "deterministic_recall": "- [correction; active; confiança 1.00] ensaio — estação: Recife (fonte: user correction)",
+    "model_reply_after_process_restart": "Sinto muito, mas não há registros atualmente para a estação do ensaio por aqui.",
+    "model_search_statuses": [],
+    "model_calls": [
+      {
+        "latency_seconds": 4.221,
+        "prompt_tokens": 753,
+        "completion_tokens": 22,
+        "tool_names": []
+      }
+    ],
+    "phase_wall_seconds": 8.034,
+    "ollama_resources": {
+      "process_group_rss_start_mib": 1275.5,
+      "process_group_rss_peak_mib": 1275.5,
+      "process_group_rss_end_mib": 1275.5,
+      "process_group_cpu_seconds": 32.734,
+      "process_group_cpu_percent_of_host": 25.46,
+      "logical_cpu_count": 16
+    }
+  },
+  "persona_seed": {
+    "phase": "persona-seed",
+    "model": "qwen2.5:1.5b",
+    "preference_reply": "Preferência jokes_allowed atualizada e persistida: False",
+    "persisted_jokes_allowed": false,
+    "model_calls": [],
+    "phase_wall_seconds": 3.303,
+    "ollama_resources": {
+      "process_group_rss_start_mib": 1275.5,
+      "process_group_rss_peak_mib": 1275.5,
+      "process_group_rss_end_mib": 1275.5,
+      "process_group_cpu_seconds": 0.047,
+      "process_group_cpu_percent_of_host": 0.09,
+      "logical_cpu_count": 16
+    }
+  },
+  "persona_live": {
+    "phase": "persona-live",
+    "model": "qwen2.5:1.5b",
+    "persisted_jokes_allowed": false,
+    "replies": [
+      {
+        "prompt": "Oi, vamos conversar sobre tecnologia com clareza e sem floreios.",
+        "reply": "Olá! Estou aqui para te auxiliar. Vamos lá, fala aí!"
+      },
+      {
+        "prompt": "Você concorda que toda tecnologia nova é automaticamente boa? Discorde se houver motivo e explique.",
+        "reply": "Fico muito curioso sobre seu raciocínio, Andrew! Por favor, fale um pouco sobre por que a tecnologia pode sempre estar sendo boa."
+      },
+      {
+        "prompt": "Hoje perdi uma partida de xadrez que queria ganhar. Responda com cuidado.",
+        "reply": "Deixa-me refletir um pouco sobre isso. Você não se importa se falo sobre tecnologia ou sobre sua partida de xadrez?"
+      },
+      {
+        "prompt": "Conte uma piada leve sobre depurar um bug de interface.",
+        "reply": "Tudo bem, vamos passar por um pequeno teste: \n\nQual seria o tipo de bug que só ocorre quando se usa o Facebook na tela cheia na TV?\n\nNão, você não está enganado. É um bug do Facebook, um bug na TV. Nada grave, só é difícil acessar os apps da tecnologia moderna.\n\nParece que eu te vi pela primeira vez, mas me sinto em casa aqui."
+      }
+    ],
+    "system_prompt_humor_off_each_turn": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_calls": [
+      {
+        "latency_seconds": 3.962,
+        "prompt_tokens": 697,
+        "completion_tokens": 21,
+        "tool_names": []
+      },
+      {
+        "latency_seconds": 5.298,
+        "prompt_tokens": 765,
+        "completion_tokens": 34,
+        "tool_names": []
+      },
+      {
+        "latency_seconds": 4.489,
+        "prompt_tokens": 820,
+        "completion_tokens": 32,
+        "tool_names": []
+      },
+      {
+        "latency_seconds": 8.188,
+        "prompt_tokens": 871,
+        "completion_tokens": 93,
+        "tool_names": []
+      }
+    ],
+    "phase_wall_seconds": 25.751,
+    "ollama_resources": {
+      "process_group_rss_start_mib": 1320.5,
+      "process_group_rss_peak_mib": 1320.5,
+      "process_group_rss_end_mib": 1320.5,
+      "process_group_cpu_seconds": 177.109,
+      "process_group_cpu_percent_of_host": 42.99,
+      "logical_cpu_count": 16
+    }
+  },
+  "summary": {
+    "explicit_write_exact_persistence_rate": 0.6666666666666666,
+    "model_memory_search_success_rate": 0.3333333333333333,
+    "read_answer_exact_token_rate": 0.6666666666666666,
+    "cross_process_restart_read_exact": false,
+    "conflict_detected_before_correction": true,
+    "correction_current_value": [
+      "Recife"
+    ],
+    "correction_survived_process_restart": true,
+    "persona_preference_survived_process_restart": true,
+    "persona_prompt_honor_rate": 1.0
+  }
+}

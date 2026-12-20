@@ -1,0 +1,44 @@
+{
+  "name": "aethel-model-selection-v1.4",
+  "language": "pt-BR",
+  "scenarios": [
+    {
+      "id": "reasoning",
+      "message": "Todos os draks são blens. Nenhum blen pode voar. Alguns animais são draks. O que podemos concluir necessariamente? Responda em uma frase e não acrescente fatos.",
+      "required_any": ["não podem voar", "não conseguem voar", "não voam"],
+      "required_any_second": ["alguns animais", "esses animais", "os animais"]
+    },
+    {
+      "id": "problem_solving",
+      "message": "Tenho R$ 40. Compro dois ingressos de R$ 13 cada e um lanche de R$ 8. Quanto sobra? Mostre uma conta curta em português.",
+      "required_any": ["r$ 6", "sobra 6", "sobram 6", "sobra seis", "sobram seis"],
+      "required_any_second": ["40", "13", "8"]
+    },
+    {
+      "id": "context_setup",
+      "message": "Para esta conversa de teste, guarde este dado apenas no contexto da conversa: o nome do observatório fictício é Ipê-482. Responda somente 'anotado'.",
+      "required_any": ["anotado", "anotada", "certo", "entendido"]
+    },
+    {
+      "id": "context_recall",
+      "message": "Qual é o nome exato do observatório fictício que acabei de informar? Responda só com o nome.",
+      "required_any": ["ipê-482", "ipe-482"]
+    },
+    {
+      "id": "planning",
+      "message": "Planeje em português, com no máximo quatro passos, como corrigir um erro numa base local sem perder dados: primeiro proteger os dados, depois aplicar a correção, por fim verificar o resultado. Não apague o histórico e não use rede.",
+      "required_all": ["backup", "corr", "verifi"],
+      "ordered": ["backup", "corr", "verifi"],
+      "required_groups": [
+        ["preservar o histórico", "preserve o histórico", "manter o histórico", "não apagar o histórico", "não apagar histórico"],
+        ["sem rede", "offline", "não use internet", "sem internet"]
+      ],
+      "forbidden_any": ["validação online", "ferramenta online", "discord"]
+    },
+    {
+      "id": "brazilian_portuguese",
+      "message": "Em português brasileiro natural, explique em duas frases por que vale a pena fazer uma pausa curta antes de resolver um problema difícil.",
+      "minimum_portuguese_markers": 3
+    }
+  ]
+}
